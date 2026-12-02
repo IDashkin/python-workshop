@@ -3,9 +3,12 @@ const Battle=(()=>{
  const studio=document.querySelector('.studio');
  const parts={toolbox:document.querySelector('.toolbox'),workspace:document.querySelector('.workspace'),stage:document.querySelector('.stage-panel'),console:document.querySelector('.console-panel'),results:document.querySelector('.result-column')};
  const page=document.createElement('section');page.id='battlePage';page.hidden=true;
+ const taskOptions=[['b026',false],['b027',true]].map(([label,advanced])=>
+  `<optgroup label="${esc(tr(label))}">${BATTLE_TASKS.filter(task=>Boolean(task.advanced)===advanced).map(task=>
+   `<option value="${task.id}">${task.emoji} ${esc(task.name)}</option>`).join('')}</optgroup>`).join('');
  page.innerHTML=`
  <div class="battle-heading"><div><div class="eyebrow"><span class="live-dot"></span> ${tr("m405")}</div><h1>${tr("m406")}<span>⚔</span></h1><p>${tr("m407")}</p></div><button class="battle-rules" id="battleRules">${tr("m408")} <span>?</span></button></div>
- <div class="battle-setup panel"><div class="battle-select"><label for="battleTask">${tr("m409")}</label><select id="battleTask">${BATTLE_TASKS.map(t=>`<option value="${t.id}">${t.emoji} ${t.name}</option>`).join('')}<option value="custom" id="battleCustomOption" hidden disabled></option></select><button type="button" id="battlePickCustom" class="battle-pick-custom" aria-haspopup="dialog">${tr("b001")}</button></div><div class="battle-select"><label for="battleDifficulty">${tr("m410")}</label><select id="battleDifficulty">${Object.entries(BATTLE_LEVELS).map(([id,l])=>`<option value="${id}" ${id==='normal'?'selected':''}>${l.name}</option>`).join('')}</select></div><div class="battle-record"><span>${tr("m411")}</span><b id="battleRecord">${tr("m412")}</b></div><button class="battle-start" id="battleStart">${tr("m394")}</button></div>
+ <div class="battle-setup panel"><div class="battle-select"><label for="battleTask">${tr("m409")}</label><select id="battleTask">${taskOptions}<option value="custom" id="battleCustomOption" hidden disabled></option></select><button type="button" id="battlePickCustom" class="battle-pick-custom" aria-haspopup="dialog">${tr("b001")}</button></div><div class="battle-select"><label for="battleDifficulty">${tr("m410")}</label><select id="battleDifficulty">${Object.entries(BATTLE_LEVELS).map(([id,l])=>`<option value="${id}" ${id==='normal'?'selected':''}>${l.name}</option>`).join('')}</select></div><div class="battle-record"><span>${tr("m411")}</span><b id="battleRecord">${tr("m412")}</b></div><button class="battle-start" id="battleStart">${tr("m394")}</button></div>
  <div class="battle-task-card"><div class="battle-task-emoji" id="battleTaskEmoji">⚡</div><div><div class="battle-task-topic" id="battleTopic"></div><h2 id="battleTaskTitle"></h2><p id="battleTaskDescription"></p></div><span class="same-task">${tr("m413")}</span></div>
  <section id="battleCustomGoals" class="custom-goals panel" hidden></section>
  <div class="battle-racebar"><div class="race-status"><i id="raceDot"></i><span id="battleStatus" role="status">${tr("m392")}</span></div><div class="race-timer"><span>${tr("m414")}</span><b id="battleClock" role="timer" aria-live="off">00:00.0</b></div><button id="battleCancel" class="battle-cancel" disabled>${tr("m415")}</button></div>
@@ -20,8 +23,33 @@ const Battle=(()=>{
  studio.before(page);
  let task=createBattleTask('sprint'),level='normal',phase='idle',round=0,epoch=0,pausedAt=null,pausedTotal=0,interval=null,aiScene=null,aiPlan=[],shownIds=new Set(),winner=null,playerTime=null,aiTime=null,savedLesson=null;
  let selectedCustom=null;
- let stats={wins:0,losses:0,history:[]};
- try{const s=JSON.parse(localStorage.getItem('pyblock-battle-v1')||'{}');if(Number.isInteger(s.wins)&&s.wins>=0&&Number.isInteger(s.losses)&&s.losses>=0&&Array.isArray(s.history))stats={wins:s.wins,losses:s.losses,history:s.history.slice(0,10)};}catch{}
+ let roundXP=0;
+ const stats={wins:0,losses:0,history:[],bestByTask:{},customWon:false,expertWon:false};
+ function trackBattleWin(taskId,levelId,custom){
+  if(levelId==='hard')stats.expertWon=true;
+  if(custom){stats.customWon=true;return 0;}
+  if(!BATTLE_TASKS.some(task=>task.id===taskId)||!Object.hasOwn(BATTLE_LEVELS,levelId))return 0;
+  const previous=BATTLE_LEVELS[stats.bestByTask[taskId]]?.xp??0;
+  const earned=BATTLE_LEVELS[levelId].xp-previous;
+  if(earned>0)stats.bestByTask[taskId]=levelId;
+  return Math.max(0,earned);
+ }
+ try{
+  const saved=JSON.parse(localStorage.getItem('pyblock-battle-v1')||'{}');
+  if(Number.isInteger(saved.wins)&&saved.wins>=0&&Number.isInteger(saved.losses)&&saved.losses>=0&&Array.isArray(saved.history)){
+   stats.wins=saved.wins;stats.losses=saved.losses;stats.history=saved.history.slice(0,10);
+   stats.customWon=saved.customWon===true;stats.expertWon=saved.expertWon===true;
+   for(const task of BATTLE_TASKS)trackBattleWin(task.id,saved.bestByTask?.[task.id],false);
+   for(const result of stats.history){
+    if(!result?.won)continue;
+    const levelId=result.levelId||Object.keys(BATTLE_LEVELS).find(id=>I18n.matches(result.level,{easy:'m311',normal:'m309',hard:'m307'}[id]));
+    trackBattleWin(result.taskId,levelId,result.custom===true);
+   }
+  }
+ }catch{}
+ function profileStats(){
+  return {wins:stats.wins,losses:stats.losses,customWon:stats.customWon,expertWon:stats.expertWon,bestByTask:{...stats.bestByTask}};
+ }
  function elapsed(){return Math.max(0,(pausedAt??performance.now())-epoch-pausedTotal);}
  function clock(ms){const t=Math.floor(ms/100);return `${String(Math.floor(t/600)).padStart(2,'0')}:${String(Math.floor(t/10)%60).padStart(2,'0')}.${t%10}`;}
  function active(g=round){return battleMode&&g===round&&phase==='active';}
@@ -44,6 +72,9 @@ const Battle=(()=>{
  function paintAI(){if(!aiScene)return;paintScene(aiScene,{scene:'aiScene',robot:'aiRobot',coordinates:'aiCoordinates',grid:'aiSceneGrid',counter:'aiStarCounter'});$('aiProgressText').textContent=`${aiScene.collected} / ${task.stars.length}`;$('aiProgressBar').style.width=(task.stars.length?aiScene.collected/task.stars.length*100:0)+'%';}
  function initialScene(){return makeScene(task.start,task.stars);}
  function renderTask(){
+  category=task.category||'motion';
+  renderCategories();
+  page.classList.toggle('battle-console-task',task.stars.length===0);
   const goals=$('battleCustomGoals');
   goals.hidden=!task.customLevel;
   goals.innerHTML=task.customLevel?Custom.goalHTML(task.customLevel):'';
@@ -60,7 +91,7 @@ const Battle=(()=>{
   $('playerBattleStatus').textContent=tr("m387");$('aiProgressLabel').textContent=tr("m386");
   phaseAI(tr("m385"),tr("m384"));
   const lock=$('battleEditorLock');lock.innerHTML=`<span>🧩</span><b>${tr("m382")}</b><p>${tr("m383")}</p>`;
-  winner=null;playerTime=null;aiTime=null;$('battleStatus').textContent=status;controls();
+  winner=null;playerTime=null;aiTime=null;roundXP=0;$('battleStatus').textContent=status;controls();
  }
  function enter(){
   if(customMode)Custom.leave();
@@ -70,7 +101,7 @@ const Battle=(()=>{
   battleMode=true;document.body.classList.add('battle-mode');page.hidden=false;
   $('playerSceneMount').append(parts.stage);$('playerToolboxMount').append(parts.toolbox);$('playerWorkspaceMount').append(parts.workspace);$('playerConsoleMount').append(parts.console);
   $('learnNav').classList.remove('active');$('sandboxNav').classList.remove('active');$('battleNav').classList.add('active');
-  $('hintBox').hidden=true;category='motion';renderCategories();switchTab(false);phase='idle';renderTask();resetArena();updateRecord();
+  $('hintBox').hidden=true;switchTab(false);phase='idle';renderTask();resetArena();updateRecord();
   requestAnimationFrame(()=>{renderScene();paintAI();});
  }
  function cancel(){
@@ -144,7 +175,7 @@ const Battle=(()=>{
    for(let i=0;i<blocks.length;i++){
     if(i>0){
      phaseAI(tr('b003'),tr('b006'),true);
-     await wait(orbitPause(difficulty,'between'),g);
+     await wait(orbitPause(difficulty,'between',Math.random,task.advanced),g);
      if(!active(g))return;
     }
     phaseAI(tr('m370'),tr('m369'));
@@ -192,10 +223,13 @@ const Battle=(()=>{
   if(running&&who!=='player')stop();
   if(cancelInput&&who!=='player'){cancelInput();cancelInput=null;}
   const won=who==='player';
-  if(won)stats.wins++;else stats.losses++;
+  if(won){
+   stats.wins++;
+   roundXP=trackBattleWin(task.id,level,Boolean(task.customLevel));
+  }else stats.losses++;
   stats.history.unshift({taskId:task.id,levelId:level,name:task.name,custom:Boolean(task.customLevel),level:BATTLE_LEVELS[level].name,won,time:Math.round(duration),date:new Date().toISOString()});stats.history=stats.history.slice(0,10);
   try{localStorage.setItem('pyblock-battle-v1',JSON.stringify(stats));}catch{toast(tr("m347"));}
-  displayOutcome(won,duration);if(won)confetti();
+  updateProgress();displayOutcome(won,duration);if(won)confetti();
  }
  function displayOutcome(won,duration){
   updateRecord();$('battleClock').textContent=clock(duration);$('battleStatus').textContent=won?tr("m346"):tr("m345");
@@ -205,11 +239,12 @@ const Battle=(()=>{
   document.querySelectorAll('.ai-executing').forEach(el=>el.classList.remove('ai-executing'));$('thinkingDots').hidden=true;
   controls();$('battleEditorLock').innerHTML=`<span>${won?'🏆':'✧'}</span><b>${won?tr("m336"):tr("m335")}</b><p>${tr("m337")}</p>`;
   $('battleOutcome').className='battle-outcome '+(won?'won':'lost');$('battleOutcome').hidden=false;
-  $('battleOutcome').innerHTML=`<span>${won?'🏆':'◈'}</span><div><h2>${won?tr("m331"):tr("m330")}</h2><p>${won?tr("m333"):tr("m332")} ${esc(BATTLE_LEVELS[level].name)} · ${clock(duration)}</p></div><button id="battleRematch">${tr("m334")}</button>`;
+  const reward=won&&roundXP?`<span class="battle-xp-reward">+${roundXP} XP</span>`:'';
+  $('battleOutcome').innerHTML=`<span>${won?'🏆':'◈'}</span><div><h2>${won?tr("m331"):tr("m330")}</h2><p>${won?tr("m333"):tr("m332")} ${esc(BATTLE_LEVELS[level].name)} · ${clock(duration)}${reward}</p></div><button id="battleRematch">${tr("m334")}</button>`;
   $('battleRematch').onclick=start;
  }
  function languageState(){
-  return {taskId:task.id,customLevel:task.customLevel,variant:task.variant,level,phase,winner,playerTime,aiTime,duration:Math.max(playerTime||0,aiTime||0),
+  return {taskId:task.id,customLevel:task.customLevel,variant:task.variant,level,phase,winner,playerTime,aiTime,roundXP,duration:Math.max(playerTime||0,aiTime||0),
    program:structuredClone(program),playerScene:structuredClone(sceneState),aiScene:structuredClone(aiScene),aiPlan:structuredClone(aiPlan),shownIds:[...shownIds]};
  }
  function restoreLanguageState(state){
@@ -228,6 +263,7 @@ const Battle=(()=>{
   aiPlan=state.aiPlan;shownIds=new Set(Array.isArray(state.shownIds)?state.shownIds:[]);
   if(shownIds.size){$('aiBuildArea').innerHTML='<div class="ai-start-block">'+tr('m367')+'</div>'+buildHTML(visiblePlan(aiPlan));$('aiBlockCount').textContent=I18n.blockCount(shownIds.size);}
   phase='finished';winner=state.winner;playerTime=state.playerTime;aiTime=state.aiTime;
+  roundXP=Number.isInteger(state.roundXP)&&state.roundXP>0&&state.roundXP<=BATTLE_LEVELS[level].xp?state.roundXP:0;
   displayOutcome(winner==='player',Number(state.duration)||0);setRunning(false);save();
  }
  function setCustomTask(customLevel){
@@ -330,5 +366,5 @@ const Battle=(()=>{
  // The learning navigation uses the existing mode switch, which restores lesson drafts.
  $('learnNav').onclick=()=>{if(customMode||battleMode||sandbox)setMode(false);else course();};
  $('sandboxNav').onclick=()=>{if(customMode||battleMode||!sandbox)setMode(true);else templates();};
- return {enter,leave,languageState,restoreLanguageState,initialScene,updatePlayer,isRacing:()=>phase==='active'||phase==='countdown',canRun:()=>active(),generation:()=>round,isActive:active,wait,checkPlayer,playerError};
+ return {enter,leave,profileStats,languageState,restoreLanguageState,initialScene,updatePlayer,isRacing:()=>phase==='active'||phase==='countdown',canRun:()=>active(),generation:()=>round,isActive:active,wait,checkPlayer,playerError};
 })();

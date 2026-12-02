@@ -91,3 +91,6 @@
   .battle-picker-icon { width: 25px; height: 25px; }
   .battle-picker-plays { font-size: 11px; }
 }
+
+.battle-console-task :is(#playerProgressText,#aiProgressText,#starCounter,#aiStarCounter,.arena-progress>div){display:none}
+.battle-xp-reward{display:inline-block;margin-inline-start:8px;padding:2px 6px;border-radius:5px;background:#d6f1e5;color:#23513d;font-weight:700}

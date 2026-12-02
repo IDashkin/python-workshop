@@ -46,7 +46,7 @@ const MISSIONS=[
  {title:tr('m550'),topic:'while',category:'loops',emoji:'⏳',xp:130,desc:tr('m551'),hint:tr('m552'),stars:[],start:{x:3,y:2},
   check:r=>r.whileIterations===3&&r.vars.count===0&&r.printed.join(',')==='3,2,1'},
  {title:tr('m553'),topic:'while',category:'loops',emoji:'🌠',xp:140,desc:tr('m554'),hint:tr('m555'),stars:[[2,2],[3,2],[4,2],[5,2]],start:{x:1,y:2},
-  check:r=>r.whileIterations===4&&r.collected===4&&r.vars.steps===4},
+  check:r=>r.whileIterations===4&&r.collected===4&&r.whileMoves===4&&r.vars.steps===4},
  {title:tr('m556'),topic:tr('m501'),category:'lists',emoji:'📋',xp:140,desc:tr('m557'),hint:tr('m558'),stars:[],start:{x:3,y:2},
   check:r=>r.used.has('list')&&Core.sameValue(r.vars.cargo,[4,7,9])&&r.printed.join(',')==='4,9'},
  {title:tr('m559'),topic:tr('m501'),category:'lists',emoji:'📊',xp:150,desc:tr('m560'),hint:tr('m561'),stars:[],start:{x:3,y:2},
@@ -71,7 +71,7 @@ const MISSIONS=[
 
 ];
 let persisted={};try{persisted=JSON.parse(localStorage.getItem('pyblock-v1')||'{}')}catch{}
-let progress=Array.isArray(persisted.completed)?persisted.completed.filter(n=>Number.isInteger(n)&&n>=0&&n<MISSIONS.length):[];
+const progress=Array.isArray(persisted.completed)?[...new Set(persisted.completed.filter(n=>Number.isInteger(n)&&n>=0&&n<MISSIONS.length))]:[];
 let current=Number.isInteger(persisted.current)&&persisted.current>=0&&persisted.current<MISSIONS.length?persisted.current:0;
 let battleMode=false,customMode=false;
 function getLessonIndex(){return current;}
@@ -89,7 +89,13 @@ function getList(key){if(key==='root')return program;let [id,branch]=key.split('
 function setMode(isSandbox,index=current){if(customMode)Custom.leave();if(battleMode)Battle.leave();if(running)stop();save();sandbox=isSandbox;current=index;history=[];const d=drafts[draftKey()];program=validProgram(d)?structuredClone(d):[];category=initialCategory();$('learnNav').classList.toggle('active',!sandbox);$('sandboxNav').classList.toggle('active',sandbox);$('hintBox').hidden=true;renderMission();renderCategories();renderProgram();resetScene();clearOutput();save()}
 function initialCategory(){return sandbox?'motion':MISSIONS[current].category||(current===0?'looks':'motion');}
 function renderMission(){if(customMode&&Custom.isPlaying()){Custom.renderMission();return;}document.querySelector('.mission-reward').hidden=false;const m=MISSIONS[current];$('missionTitle').textContent=sandbox?tr("m193"):m.title;$('missionKicker').textContent=sandbox?tr("m192"):tr("m191", [String(current+1).padStart(2,'0'), m.topic]);$('missionDescription').textContent=sandbox?tr("m190"):m.desc;$('missionEmoji').textContent=sandbox?'🧪':m.emoji;$('reward').textContent=sandbox?'∞':m.xp;$('hintBtn').innerHTML=sandbox?`▦ <span>${tr("m189")}</span>`:`☼ <span>${tr("m188")}</span>`;updateProgress()}
-function updateProgress(){$('xp').textContent=progress.reduce((s,i)=>s+MISSIONS[i].xp,0);$('missionCount').textContent=MISSIONS.length;$('courseCount').textContent=progress.length+' / '+MISSIONS.length}
+let onProgressChange=()=>{$('xp').textContent=missionXP();};
+function missionXP(){return progress.reduce((sum,index)=>sum+MISSIONS[index].xp,0);}
+function updateProgress(){
+ $('missionCount').textContent=MISSIONS.length;
+ $('courseCount').textContent=progress.length+' / '+MISSIONS.length;
+ onProgressChange();
+}
 function renderCategories(){$('categories').innerHTML=CATS.map(c=>`<button class="category ${c.id===category?'active':''}" style="--cat:${c.color}" data-category="${c.id}" aria-pressed="${c.id===category}"><i></i>${c.name}</button>`).join('');renderPalette()}
 function renderPalette(){$('palette').innerHTML=Object.entries(DEFS).filter(([,v])=>v.cat===category).map(([k,v])=>`<button class="palette-item" style="background:${CATS.find(c=>c.id===v.cat).color}" draggable="true" data-type="${k}" title="${esc(tr("m187", [v.label]))}">${v.preview}</button>`).join('')}
 function field(b,key,cls='',label='',placeholder=''){return `<input class="${cls}" data-id="${b.id}" data-field="${key}" aria-label="${esc(label||key)}" placeholder="${esc(placeholder)}" value="${esc(b.values[key])}" spellcheck="false" maxlength="500">`}
@@ -172,7 +178,6 @@ function reference(){showModal(`<h2>${tr("m114")}</h2><p class="subtitle">${tr("
  [tr('m578'),'len(cargo) · cargo[0] · cargo[-1]'],[tr('m507'),'def double(n):'],[tr('m509'),'return n * 2'],
  [tr('m510'),'class Probe:'],[tr('m579'),'def __init__(self, energy):'],[tr('m512'),'self.energy = energy'],[tr("m100"),tr("m099")],[tr("m098"),tr("m050")]].map(([a,b])=>`<tr><td>${a}</td><td><code>${esc(b)}</code></td></tr>`).join('')}</tbody></table><p class="info-note">${tr("m116")}</p>`)}
 $('referenceBtn').onclick=reference;$('keyboardBtn').onclick=()=>showModal(`<h2>${tr("m089")}</h2><p class="subtitle">${tr("m090")}</p><div class="help-steps"><div class="help-step"><div><b><span class="key">Ctrl</span> + <span class="key">Enter</span> ${tr("m091")}</b><p>${tr("m092")}</p></div></div><div class="help-step"><div><b><span class="key">Tab</span> ${tr("m093")} <span class="key">Enter</span> ${tr("m094")}</b><p>${tr("m095")}</p></div></div><div class="help-step"><div><b>${tr("m096")}</b><p>${tr("m097")}</p></div></div></div>`);
-$('profileBtn').onclick=()=>showModal(`<h2>${tr("m086")}</h2><p class="subtitle">${tr("m087")}</p><div class="success-stats"><div><b>${progress.length}/${MISSIONS.length}</b><span>${tr("m010")}</span></div><div><b>${progress.reduce((s,i)=>s+MISSIONS[i].xp,0)}</b><span>${tr("m006")}</span></div></div><div class="badge-list">${[['🌱',tr("m085"),progress.length>=1],['🧩',tr("m084"),progress.length>=6],['🏆',tr("m083"),progress.length===MISSIONS.length]].map(([a,b,c])=>`<div class="badge ${c?'':'locked'}"><span>${a}</span>${b}</div>`).join('')}</div><p class="info-note">${tr("m088")}</p>`);
 $('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText($('pythonCode').textContent);toast(tr("m082"))}catch{toast(tr("m081"))}};
 function download(name,text,mime){const u=URL.createObjectURL(new Blob([text],{type:mime}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 function fileMenu(){showModal(`<h2>${tr("m069")}</h2><p class="subtitle">${tr("m070")}</p><div class="file-actions"><button id="exportJson">${tr("m071")}<small>${tr("m072")}</small></button><button id="importJson">${tr("m073")}<small>${tr("m074")}</small></button><button id="exportPy">${tr("m075")}<small>${tr("m076")}</small></button><button id="nestMenu">${tr("m077")}<small>${tr("m078")}</small></button><button id="openReference">${tr("m079")}<small>${tr("m080")}</small></button></div>`);$('exportJson').onclick=()=>{download('pyblock-project.json',JSON.stringify({app:'pyblock',version:1,mission:current,sandbox,program},null,2),'application/json');toast(tr("m068"))};$('importJson').onclick=()=>{if(running){toast(tr("m067"));return}$('importFile').click()};$('exportPy').onclick=exportPython;$('nestMenu').onclick=nestMenu;$('openReference').onclick=reference}

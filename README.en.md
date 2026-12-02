@@ -47,6 +47,12 @@ The first 12 lessons cover sequencing, variables, expressions, loops, conditions
 
 Lesson progress, drafts and battle history remain browser-local. Custom levels and shared counts live in SQLite. Language switching preserves programs and does not translate user-authored strings or count a new play for the current custom level.
 
+## Profile and battle practice
+
+The profile has nine XP levels with a title at each level, plus 15 achievements. Each mission awards XP once. Each built-in battle awards up to 30 XP on Beginner, 50 on Skilled or 80 on Expert. Improving the difficulty credits the difference. Custom battles count for win achievements. For earlier rounds, the profile uses the results still present in battle history.
+
+The 10 built-in battles include four advanced tasks on `while`, list logging, functions with return values and classes. Both sides must use the required construct. Open **Battle vs AI** and look under **Advanced tasks**.
+
 ## Source
 
 - `web/`: source HTML, styles and browser scripts.
@@ -77,4 +83,4 @@ npm run check
 npx tsc --noEmit
 ```
 
-Tests cover all lessons and 24 battle layouts in three languages, translations, Python export, reference parsing, real SQLite migrations and trigger behaviour, persistence after reconnecting, anonymous creation, retries, parallel play starts, Unicode search, sorts, pagination and invalid solutions. Browser QA covers publishing, playing and the shared counter.
+Tests cover all lessons and 40 battle variants in three languages, translations, Python export, reference parsing, real SQLite migrations and trigger behaviour, persistence after reconnecting, anonymous creation, retries, parallel play starts, Unicode search, sorts, pagination and invalid solutions. Browser QA covers publishing, playing and the shared counter.

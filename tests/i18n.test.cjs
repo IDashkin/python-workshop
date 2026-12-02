@@ -10,11 +10,11 @@ for(const [lang,catalog]of Object.entries(catalogs)){
   if(lang==='en')assert.ok(!/[А-Яа-яЁё]/u.test(value),'untranslated Russian in '+lang+'/'+key);
  }
 }
-const appFiles=['app.js','core.js','battle-engine.js','battle.js','i18n-ui.js','custom.js','core.js','level-tools.js'];
+const appFiles=['app.js','core.js','battle-engine.js','battle.js','profile.js','i18n-ui.js','custom.js','core.js','level-tools.js'];
 for(const file of appFiles){
  const source=fs.readFileSync('web/'+file,'utf8');
  if(file!=='i18n-ui.js')assert.ok(!/[А-Яа-яЁё]/u.test(source),'unextracted text in '+file);
- for(const match of source.matchAll(/tr\(['"]([bcm]\d+)['"]/g))assert.ok(catalogs.ru[match[1]],file+' references missing '+match[1]);
+ for(const match of source.matchAll(/tr\(['"]([bcmp]\d+)['"]/g))assert.ok(catalogs.ru[match[1]],file+' references missing '+match[1]);
 }
 assert.ok(!/[А-Яа-яЁё]/u.test(fs.readFileSync('web/style.css','utf8')),'CSS drop hints use locale data');
 const norm=s=>s.replace(/\s+/g,' ').trim();

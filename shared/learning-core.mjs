@@ -163,9 +163,9 @@ function makeScene(start, stars) {
 }
 async function executeBlocks(blocks, options) {
   const {scene,isCancelled=()=>false,wait=async()=>{},onBlock=()=>{},onScene=()=>{},onSay=()=>{},onPrint=()=>{},onVariables=()=>{},input=async()=>'',stepDelay=120,moveDelay=220}=options;
-  const result={vars:Object.create(null),said:[],printed:[],used:new Set(),collected:0,usedArithmetic:false,elseTaken:false,conditionPrinted:[],whileIterations:0,calls:[],created:[]};
+  const result={vars:Object.create(null),said:[],printed:[],used:new Set(),collected:0,usedArithmetic:false,elseTaken:false,conditionPrinted:[],whileIterations:0,whileMoves:0,appends:[],calls:[],created:[]};
   const functions=new Map(),classes=new Map(),globals=result.vars;
-  let operations=0;
+  let operations=0,whileDepth=0;
   function definition(block,method=false){
     const {name,params}=block.values;
     validName(name);
@@ -190,9 +190,10 @@ async function executeBlocks(blocks, options) {
     if(args.length+(object?1:0)!==fn.names.length)throw Error(tr('m534',[fn.name,fn.names.length-(object?1:0)]));
     const scope=Object.create(null);
     fn.names.forEach((name,i)=>{scope[name]=object?(i===0?object:args[i-1]):args[i];});
+    const starsBefore=scene.collected;
     const returned=await execute(fn.body,depth+1,inCondition,scope,true);
     const value=returned?.value??null;
-    result.calls.push({name:fn.name,args,object,returned:!!returned,value});
+    result.calls.push({name:fn.name,args,object,returned:!!returned,value,stars:scene.collected-starsBefore});
     return value;
   }
   function ensureActive(){if(isCancelled())throw {stopped:true};}
@@ -225,6 +226,7 @@ async function executeBlocks(blocks, options) {
               const nx=scene.x+delta[0],ny=scene.y+delta[1];
               if(nx<0||nx>7||ny<0||ny>4)throw Error(tr("m279"));
               scene.x=nx;scene.y=ny;
+              if(whileDepth)result.whileMoves++;
               for(const s of scene.stars)if(!s.taken&&s.x===nx&&s.y===ny){s.taken=true;scene.collected++;}
               onScene(scene);await delay(moveDelay);
             }break;
@@ -261,8 +263,11 @@ async function executeBlocks(blocks, options) {
               ensureActive();
               if(++iterations>100)throw Error(tr('m535'));
               result.whileIterations++;
-              const returned=await runBody(b.children);
-              if(returned)return returned;
+              whileDepth++;
+              try{
+                const returned=await runBody(b.children);
+                if(returned)return returned;
+              }finally{whileDepth--;}
             }
             break;
           }
@@ -283,7 +288,9 @@ async function executeBlocks(blocks, options) {
             const items=lookup(v.name,vars,globals);
             if(!Array.isArray(items))throw Error(tr('m536'));
             if(items.length>=100)throw Error(tr('m526'));
-            items.push(scalar(val(v.expr)));
+            const item=scalar(val(v.expr));
+            items.push(item);
+            result.appends.push({items,item,stars:scene.collected});
             break;
           }
           case 'define':{

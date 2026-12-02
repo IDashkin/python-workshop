@@ -684,3 +684,71 @@ m576|Add a method|Әдіс қосу
 m577|Add a block inside|Ішіне блок қосу
 m578|List length and indices|Тізім ұзындығы мен индекстері
 m579|Initialize an object|Нысанның бастапқы күйін орнату
+p001|Profile|Профиль
+p002|Level {0}|{0}-деңгей
+p003|Lv. {0}|{0}-деңгей
+p004|Open profile. Level {0}, {1}|Профильді ашу. {0}-деңгей, {1}
+p010|Newcomer|Жаңадан бастаушы
+p011|Apprentice|Шәкірт
+p012|Program Builder|Бағдарлама құрастырушы
+p013|Developer|Әзірлеуші
+p014|Algorithm Explorer|Алгоритм зерттеушісі
+p015|Python Engineer|Python инженері
+p016|Python Expert|Python сарапшысы
+p017|Software Architect|Бағдарлама сәулетшісі
+p018|Python Master|Python шебері
+p019|Earned|Алынды
+p020|Locked|Әлі алынбады
+p021|Progress to the next level|Келесі деңгейге дейінгі ілгерілеу
+p022|{0} XP to reach {1}.|«{1}» атағына дейін {0} XP қалды.
+p023|You’ve reached the highest level.|Ең жоғары деңгейге жеттің.
+p024|Battle wins|Сайыстағы жеңістер
+p025|Achievements|Жетістіктер
+p026|Missions: {0} XP. Battles: {1} XP.|Миссиялар: {0} XP. Сайыстар: {1} XP.
+p027|Your best win on each built-in task counts: {0} XP on Beginner, {1} XP on Skilled, or {2} XP on Expert.|Әр кіріктірілген тапсырмадағы ең үздік жеңіс есептеледі: бастапқы деңгейде {0} XP, орта деңгейде {1} XP, сарапшы деңгейінде {2} XP.
+p028|Mission achievements|Миссия жетістіктері
+p029|Battle achievements|Сайыс жетістіктері
+p030|Complete your first mission.|Алғашқы миссияны орында.
+p031|Complete any 6 missions.|Кез келген 6 миссияны орында.
+p032|Complete missions 1–12.|1–12-миссияларды орында.
+p033|Loop Tamer|Цикл шебері
+p034|Complete both while missions.|while бойынша екі миссияны да орында.
+p035|List Specialist|Тізім білгірі
+p036|Complete both list missions.|Тізімдер бойынша екі миссияны да орында.
+p037|Code Reuse|Кодты қайта қолдану
+p038|Complete both function missions.|Функциялар бойынша екі миссияны да орында.
+p039|Object Specialist|Нысан білгірі
+p040|Complete both class missions.|Кластар бойынша екі миссияны да орында.
+p041|Course Complete|Курс аяқталды
+p042|Complete all 20 missions.|20 миссияның бәрін орында.
+p043|First Victory|Алғашқы жеңіс
+p044|Win your first battle against ORBIT.|ОРБИТті алғаш рет жең.
+p045|Five Wins|Бес жеңіс
+p046|Win 5 battles.|5 сайыста жеңіске жет.
+p047|Ten Wins|Он жеңіс
+p048|Win 10 battles.|10 сайыста жеңіске жет.
+p049|Versatile Coder|Әмбебап әзірлеуші
+p050|Win 3 different built-in tasks.|Кіріктірілген 3 түрлі тапсырмада жең.
+p051|Expert Challenger|Сарапшыға сын
+p052|Win on Expert difficulty.|Сарапшы деңгейінде жеңіске жет.
+p053|Community Challenge|Қауымдастық сыны
+p054|Win a battle on a custom level.|Авторлық деңгейдегі сайыста жең.
+p055|Advanced Arena|Күрделі сайыстар
+p056|Win all four advanced battle tasks.|Күрделі төрт сайыс тапсырмасының бәрінде жең.
+b011|While Relay|While эстафетасы
+b012|Collect four stars in a row. Run a while loop four times and have Py take four steps inside it.|Қатар тұрған төрт жұлдызды жина. While циклі төрт рет орындалсын, ал Пай оның ішінде төрт қадам жасасын.
+b013|Take four steps inside four iterations of a while loop.|While циклінің төрт қайталауында төрт қадам жаса.
+b014|Flight Log|Ұшу журналы
+b015|Collect three stars. After each star, append its number to route_log in order: 1, 2, 3. Print the list’s length at the end.|Үш жұлдыз жина. Әр жұлдыздан кейін оның реттік нөмірін route_log тізіміне қос: 1, 2, 3. Соңында тізімнің ұзындығын шығар.
+b016|Append 1, 2 and 3 to route_log one at a time, right after each star.|Әр жұлдызды жинағаннан кейін route_log тізіміне бірден тиісті 1, 2 немесе 3 санын қос.
+b017|Print the log’s length on its own line: 3.|Журналдың ұзындығын бөлек жолға шығар: 3.
+b018|Survey Segments|Аймақтарды сканерлеу
+b019|Define scan(steps). It should move Py that many steps toward the stars and return twice the number of steps. Call scan(2), then scan(3). Print the results in order.|scan(steps) функциясын анықта. Ол Пайды жұлдыздарға қарай steps қадамға жылжытып, қадам санын екі еселеп қайтарсын. Алдымен scan(2), содан кейін scan(3) шақырып, нәтижелерін ретімен шығар.
+b020|Collect two stars inside scan(2) and three inside scan(3). The calls should return 4 and 6 respectively.|scan(2) ішінде екі, scan(3) ішінде үш жұлдыз жина. Шақырулар тиісінше 4 пен 6-ны қайтарсын.
+b021|Print the call results in order on separate lines: 4 and 6.|Шақыру нәтижелерін ретімен бөлек жолдарға шығар: 4 және 6.
+b022|Cargo Crew|Жүк роботтары
+b023|Define a Cargo class with an amount attribute and a load method that adds cargo. Create a and b with starting amounts of 2 and 5. Call a.load(3) and b.load(4). Print each object’s final amount in order.|amount атрибуты және жүк қосатын load әдісі бар Cargo класын анықта. Бастапқы жүгі 2 және 5 болатын a мен b нысандарын жаса. a.load(3) және b.load(4) әдістерін шақыр. Әр нысанның соңғы amount мәнін ретімен шығар.
+b024|Create two Cargo objects with __init__. Call load on each one and check both amount values.|__init__ арқылы екі Cargo нысанын жаса. Екеуіне де load әдісін шақырып, amount мәндерін тексер.
+b025|Print the final a.amount and b.amount on separate lines: 5 and 9.|a.amount және b.amount соңғы мәндерін бөлек жолдарға шығар: 5 және 9.
+b026|Foundations|Негіздер
+b027|Advanced tasks|Күрделі тапсырмалар

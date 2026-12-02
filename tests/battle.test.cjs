@@ -18,14 +18,14 @@ const context={console,crypto,structuredClone,URL,Blob,performance:{now:()=>time
  document:{hidden:false,body:new Element(),getElementById:get,querySelector:s=>get(s),querySelectorAll:()=>[],createElement:()=>new Element(),addEventListener:(name,fn)=>{if(!listeners.has(name))listeners.set(name,[]);listeners.get(name).push(fn);}},
  localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},window:{addEventListener(){}}};
 vm.createContext(context);
-const source=['locales.js','i18n.js','core.js','level-tools.js','app.js','battle-engine.js','battle.js'].map(p=>fs.readFileSync('web/'+p,'utf8')).join('\n');
+const source=['locales.js','i18n.js','core.js','level-tools.js','app.js','battle-engine.js','battle.js','profile.js'].map(p=>fs.readFileSync('web/'+p,'utf8')).join('\n');
 vm.runInContext(source+`\nconst Custom={
  goalHTML:()=>'<span>Shared level goal</span>',
  makeToken:()=>crypto.randomUUID(),
  async recordPlay(id,token){this.starts.push({id,token});},
  starts:[]
 };
-this.api={B,Battle,BATTLE_TASKS,BATTLE_LEVELS,LevelTools,Custom,orbitPause,createCustomBattleTask,createBattleTask,planBattleTask,checkBattleTask,executeBlocks,makeScene,validProgram,python,run,setPlayer(p){program=p;renderProgram()},getProgram:()=>structuredClone(program),getScene:()=>structuredClone(sceneState)};`,context);
+this.api={B,Battle,BATTLE_TASKS,BATTLE_LEVELS,getProfile,LevelTools,Custom,orbitPause,createCustomBattleTask,createBattleTask,planBattleTask,checkBattleTask,executeBlocks,makeScene,validProgram,python,run,setPlayer(p){program=p;renderProgram()},getProgram:()=>structuredClone(program),getScene:()=>structuredClone(sceneState)};`,context);
 const api=context.api;
 async function flush(){for(let i=0;i<20;i++)await Promise.resolve();}
 async function advance(ms){const end=time+ms;let count=0;while(true){await flush();let next=null;for(const [id,t]of timers)if(t.at<=end&&(!next||t.at<next.t.at))next={id,t};if(!next)break;if(++count>25000)throw Error('Timer loop exceeded');time=next.t.at;timers.delete(next.id);if(next.t.repeat)timers.set(next.id,{...next.t,at:time+next.t.repeat});next.t.fn();}time=end;await flush();}
@@ -33,11 +33,18 @@ function stats(){return JSON.parse(storage.get('pyblock-battle-v1')||'{"wins":0,
 async function start(level='hard'){get('battleDifficulty').value=level;const p=get('battleStart').onclick();await advance(3200);await p;assert.equal(api.Battle.canRun(),true);assert.equal(get('languageSelect').disabled,true,'language change is locked during race');}
 async function main(){
  const programs=[];
+ assert.equal(api.getProfile().index,0);
+ assert.equal(api.getProfile().lessons.length+api.getProfile().battles.length,15);
+ assert.equal(api.BATTLE_TASKS.filter(task=>task.advanced).length,4);
  for(const spec of api.BATTLE_TASKS)for(let variant=0;variant<4;variant++){
   const task=api.createBattleTask(spec.id,variant),plan=api.planBattleTask(task),scene=api.makeScene(task.start,task.stars);
   assert.equal(api.validProgram(plan),true,`${spec.id}/${variant} valid AST`);
   const trace=[];const result=await api.executeBlocks(plan,{scene,onScene:()=>trace.push([scene.x,scene.y])});
-  assert.equal(api.checkBattleTask(task,result).ok,true,`${spec.id}/${variant} satisfies the shared checker`);
+  assert.equal(api.checkBattleTask(task,result,scene).ok,true,`${spec.id}/${variant} satisfies the shared checker`);
+  if(task.advanced){
+   const blank={...result,whileIterations:0,whileMoves:0,appends:[],calls:[],created:[]};
+   assert.equal(api.checkBattleTask(task,blank,scene).ok,false,`${spec.id}/${variant} rejects an answer without using its required structure`);
+  }
   assert.ok(trace.every(([x,y])=>x>=0&&x<8&&y>=0&&y<5));programs.push(api.python(plan));
  }
  const finalTask=api.createBattleTask('decision');
@@ -79,6 +86,9 @@ async function main(){
   assert.ok(api.orbitPause('easy',stage,()=>0)<api.orbitPause('easy',stage,()=>1),'each pause varies');
   assert.ok(api.orbitPause('hard',stage,()=>0)<api.orbitPause('normal',stage,()=>0));
   assert.ok(api.orbitPause('normal',stage,()=>0)<api.orbitPause('easy',stage,()=>0));
+  const advanced=api.orbitPause('easy',stage,()=>1,true),regular=api.orbitPause('easy',stage,()=>1);
+  if(stage==='between')assert.ok(advanced>regular);
+  else assert.equal(advanced,regular);
  }
  api.Battle.enter();
  api.Battle.restoreLanguageState({taskId:custom.id,customLevel:custom,level:'easy',phase:'idle'});
@@ -106,7 +116,60 @@ async function main(){
  assert.equal(api.Custom.starts.length,2);
  assert.notEqual(api.Custom.starts[0].token,api.Custom.starts[1].token,'rematches use a new play token');
  api.Battle.leave();
+
+ assert.equal(api.getProfile().battleXP,30,'custom win and losses earn no profile XP');
+ assert.equal(api.getProfile().battles.find(card=>card[1]==='p053')[3],true,'custom win unlocks its badge');
+ assert.equal(api.Battle.profileStats().bestByTask.sprint,'easy');
+ api.Battle.enter();
+ const selectTask=id=>{get('battleTask').value=id;get('battleTask').onchange();};
+ async function winTask(id,difficulty){
+  selectTask(id);
+  await start(difficulty);
+  const {variant}=api.Battle.languageState();
+  api.setPlayer(api.planBattleTask(api.createBattleTask(id,variant)));
+  const playing=api.run();await advance(5500);await playing;
+  assert.equal(api.Battle.languageState().winner,'player',id+' can be won by the player');
+ }
+ await winTask('sprint','hard');
+ assert.equal(api.getProfile().battleXP,80,'only the difference is credited for a harder win');
+ assert.equal(api.getProfile().index,1,'new title unlocked at 75 XP');
+ assert.match(get('battleOutcome').innerHTML,/\+50 XP/);
+ await winTask('sprint','easy');
+ assert.equal(api.getProfile().battleXP,80,'winning a rematch on lower difficulty earns zero');
+ await winTask('flight-log','easy');
+ assert.equal(api.getProfile().battleXP,110);
+ assert.equal(api.Battle.profileStats().expertWon,true);
+ get('profileBtn').onclick();
+ assert.match(get('modalContent').innerHTML, /<progress /);
+ assert.match(get('modalContent').innerHTML, /110 XP/);
+ get('modal').close();
+ selectTask('cargo-crew');
+ await start('hard');await advance(40000);
+ assert.equal(api.Battle.languageState().winner,'ai','ORBIT can build a class and win a console-only round');
+ assert.equal(stats().history[0].taskId,'cargo-crew');
+ api.Battle.leave();
+
+ const legacyStorage=new Map([
+  ['pyblock-language',storage.get('pyblock-language')],
+  ['pyblock-v1',JSON.stringify({completed:[...Array.from({length:12},(_,i)=>i),0,25]})],
+  ['pyblock-battle-v1',JSON.stringify({wins:14,losses:4,history:[
+   {won:true,level:'Skilled',taskId:'sprint'},
+   {won:true,levelId:'easy',taskId:'sprint'},
+   {won:true,levelId:'hard',taskId:'legacy-custom',custom:true}
+  ]})]
+ ]);
+ const legacyContext={...context,localStorage:{getItem:key=>legacyStorage.get(key)||null,setItem:(key,value)=>legacyStorage.set(key,value)}};
+ vm.createContext(legacyContext);
+ vm.runInContext(source+'\nthis.profile=getProfile();',legacyContext);
+ assert.equal(legacyContext.profile.lessonXP,1200,'existing missions keep all their XP without counting duplicate IDs');
+ assert.equal(legacyContext.profile.battleXP,50,'legacy label is recognized in every language');
+ assert.equal(legacyContext.profile.lessons.find(card=>card[1]==='m083')[3],true,'original explorer achievement remains earned');
+ assert.equal(legacyContext.profile.records.wins,14);
+ assert.equal(legacyContext.profile.records.losses,4);
+ assert.equal(legacyContext.profile.records.customWon,true);
+ assert.equal(legacyContext.profile.records.expertWon,true);
+ assert.equal(legacyContext.profile.battles.find(card=>card[1]==='p047')[3],true,'legacy win total unlocks the 10-win badge');
  fs.writeFileSync('/tmp/pyblock-battle-generated.json',JSON.stringify(programs));
- console.log('PASS: all 24 task layouts, shared validation, conditional output, player and AI wins, incorrect answers, rematches, stale-run cancellation, countdown/live cancellation, hidden-tab pause, and lesson restoration, custom race validation and counts, and difficulty-based pauses.');
+ console.log('PASS: all 40 task variants, advanced battle validation, legacy profile migration, titles and earned XP, shared validation, conditional output, player and AI wins, incorrect answers, rematches, stale-run cancellation, countdown/live cancellation, hidden-tab pause, and lesson restoration, custom race validation and counts, and difficulty-based pauses.');
 }
 main().catch(err=>{console.error(err);process.exitCode=1;});
