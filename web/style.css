@@ -6,3 +6,12 @@
 @media(max-width:1180px){.category{font-size:11px}.palette-item{font-size:12px}.palette-value{font-size:11px}.mission-copy p{font-size:13px}.tab{font-size:13px}.toolbox-note p{font-size:11px}.reference-btn span{font-size:11px}}
 @media(max-width:960px){.console-output,.vars-output{height:350px}.bottom-strip{font-size:11px}.scene-top,.scene-bottom{font-size:10px}}
 @media(max-width:620px){.mission-copy p{font-size:13px}.mission-overline{font-size:10px}.mission-banner{flex-wrap:wrap}.mission-copy{flex:1}.mission-actions{flex-direction:row;margin-left:49px;width:calc(100% - 49px);justify-content:space-between}.mission-reward{font-size:12px}.hint-btn span{display:inline;font-size:12px}.hint-btn{font-size:17px}.palette-item{max-width:none;white-space:nowrap;font-size:13px}.palette-value{font-size:12px}.category{font-size:12px}.workspace-footer{font-size:10px}.bottom-strip{font-size:11px}.bottom-strip .text-btn{font-size:11px}.site-footer{font-size:10px}.console-output,.vars-output{height:160px}.mission-copy h2{font-size:18px}.block-core{font-size:13px}.block-core input,.block-core select{font-size:13px}.block-core input.wide{width:110px}.workspace-bar{padding:0 12px}.tabs{gap:15px}.block-actions button{width:21px}.block-core{row-gap:8px}.block-core .block-actions{width:100%;justify-content:flex-end;border-top:1px solid #ffffff25;padding-top:4px;margin-top:2px}.start-block{font-size:13px}.code-pane pre{font-size:13px}.hint-box{font-size:13px}.canvas-watermark{font-size:9px}}
+
+.inside-button{display:inline-block;padding:5px 8px;margin:4px 0 2px;border-radius:6px;color:#514268;font-size:.77rem;text-align:left}
+.inside-button:hover,.inside-button:focus-visible{background:#fff9;text-decoration:underline}
+.inside-picker{display:grid;gap:14px;margin-top:18px}
+.inside-group h3{font-size:.83rem;margin:0 0 6px;color:#5b4e72}
+.inside-group div{display:flex;flex-wrap:wrap;gap:6px}
+.inside-group button{border:1px solid #ddd4ed;border-radius:7px;padding:7px 10px;font-size:.86rem;text-align:left}
+.inside-group button:hover,.inside-group button:focus-visible{background:#f2edfb;border-color:#9e88df}
+.block-core input::placeholder{color:#615467;opacity:1}

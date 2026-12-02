@@ -1,10 +1,12 @@
 # Pyton — interactive Python workshop · 4.0
 
-A block-based introduction to programming with 12 lessons, free mode, battles against ORBIT and a shared collection of custom levels. The interface is available in Russian, English and Kazakh.
+A block-based introduction to programming with 20 lessons, free mode, battles against ORBIT and a shared collection of custom levels. The interface is available in Russian, English and Kazakh.
 
 ## Run with SQLite
 
 Node.js 24 is recommended. The backend uses Vinext and Cloudflare D1, which runs SQLite. Wrangler persists the local SQLite database under `.wrangler/state`.
+
+When extracting the ZIP, keep the hidden `.openai` folder alongside `package.json`.
 
 ```sh
 npm ci
@@ -33,7 +35,7 @@ print(score)
 
 The reference is checked in the browser and again on the server before publishing. It must collect every star. The goal is derived from the final position, console output, robot speech and selected rules. Players solve the level in the existing block editor; their code need not be identical to the reference. The reference can be viewed as a hint.
 
-Reference solutions support assignments, `+=`, `print`, `for` / `range` with one or two arguments, `if` / `else`, `robot.move`, `robot.say`, `robot.home` and `time.sleep`. Indentation is four spaces. Input, user functions, classes and third-party imports are not supported in references. This is a bounded learning runtime, not CPython, and submitted source is never passed to `eval` or an operating-system interpreter.
+Reference solutions support assignments, `+=`, `print`, lists and `.append()`, `while`, `for` / `range` with one or two arguments, `if` / `else`, `robot.move`, `robot.say`, `robot.home` and `time.sleep`. Indentation is four spaces. Input, user functions, classes and third-party imports are not supported in references. This is a bounded learning runtime, not CPython, and submitted source is never passed to `eval` or an operating-system interpreter.
 
 The collection searches names, descriptions and nicknames, supports sorting by plays, name or date added, and loads 12 levels per page. Search normalises case for Latin, Russian and Kazakh text. Creator content is preserved in its original language.
 
@@ -41,7 +43,7 @@ A play is recorded when a new level session starts. Running the program again in
 
 ## Existing modes and language support
 
-The 12 lessons cover sequencing, variables, expressions, loops, conditions and input. Free mode includes examples and JSON/Python export. Battles use matching fields and a shared start. Pick a built-in task or search for a custom game by name. For custom games, ORBIT builds the creator’s reference program, and each new round counts as a play. Difficulty changes its pauses between blocks and before running. ORBIT is an explicitly labelled local simulator that builds and executes a route through the same learning runtime. Hiding the tab pauses a battle.
+The first 12 lessons cover sequencing, variables, expressions, loops, conditions and input. Lessons 13–20 introduce `while`, lists, functions with parameters and return values, and classes with constructors, attributes and methods. Free mode includes examples and JSON/Python export. Battles use matching fields and a shared start. Pick a built-in task or search for a custom game by name. For custom games, ORBIT builds the creator’s reference program, and each new round counts as a play. Difficulty changes its pauses between blocks and before running. ORBIT is an explicitly labelled local simulator that builds and executes a route through the same learning runtime. Hiding the tab pauses a battle.
 
 Lesson progress, drafts and battle history remain browser-local. Custom levels and shared counts live in SQLite. Language switching preserves programs and does not translate user-authored strings or count a new play for the current custom level.
 
@@ -54,7 +56,7 @@ Lesson progress, drafts and battle history remain browser-local. Custom levels a
 - `app/route.ts`, `app/api/[...segments]/route.ts`: page and API routing.
 - `db/schema.ts`, `drizzle/`: schema and immutable migrations.
 - `scripts/prepare-app.cjs`: generates browser copies and public assets.
-- `scripts/build-locales.py`: validates and builds 610 messages per language.
+- `scripts/build-locales.py`: validates and builds messages per language.
 
 `public/` and `dist/` are generated. Database state, local environment files, runtime caches and dependencies are excluded from the source archive.
 

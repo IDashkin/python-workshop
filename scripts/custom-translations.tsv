@@ -32,7 +32,7 @@ c031|Описание задания|Task description|Тапсырма сипа�
 c032|Твой ник|Your nickname|Лақап атың
 c033|Язык задания|Task language|Тапсырма тілі
 c034|Код решения на Python|Python reference solution|Python тіліндегі шешім коды
-c035|Поддерживаются robot.move, robot.say, robot.home, print, переменные, for / range, if / else и time.sleep. Отступ — 4 пробела. Ввод input, функции и внешние модули в авторских решениях не поддерживаются.|Supports robot.move, robot.say, robot.home, print, variables, for / range, if / else and time.sleep. Use 4 spaces for indentation. Reference solutions do not support input, functions or external modules.|robot.move, robot.say, robot.home, print, айнымалылар, for / range, if / else және time.sleep қолданылады. Шегініс — 4 бос орын. Үлгі шешімдерде input, функциялар және сыртқы модульдер қолданылмайды.
+c035|Поддерживаются robot.move, robot.say, robot.home, print, переменные, списки, while, for / range, if / else и time.sleep. Отступ — 4 пробела. Ввод input, функции и внешние модули в авторских решениях не поддерживаются.|Supports robot.move, robot.say, robot.home, print, variables, lists, while, for / range, if / else and time.sleep. Use 4 spaces for indentation. Reference solutions do not support input, functions or external modules.|robot.move, robot.say, robot.home, print, айнымалылар, тізімдер, while, for / range, if / else және time.sleep қолданылады. Шегініс — 4 бос орын. Үлгі шешімдерде input, функциялар және сыртқы модульдер қолданылмайды.
 c036|Игровое поле|Game field|Ойын алаңы
 c037|Старт робота|Robot start|Роботтың бастапқы орны
 c038|Звезда|Star|Жұлдыз

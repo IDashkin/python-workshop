@@ -35,6 +35,9 @@ for(const lang of ['ru','en','kk']){
  vm.runInContext(src+`\nthis.api={I18n,tr,B,blockHTML,MISSIONS,checkSample(input){return MISSIONS[0].check({said:[input]})},sampleExport(){let result;download=(name,code)=>result={name,code};program=[B('say'),B('input'),B('print',{expr:'"<>&"'}),B('wait')];exportPython();return result},authored(){const b=B('say',{text:'My text / Менің мәтінім / Мой текст <>&'});return {value:b.values.text,html:blockHTML(b)};}};`,context);
  const {I18n,tr,B}=context.api;
  assert.equal(I18n.language,lang);
+ assert.equal(context.api.MISSIONS.length,20);
+ assert.equal(get('courseCount').textContent,'0 / 20');
+ assert.equal(get('missionCount').textContent,20);
  assert.equal(B('say').values.text,catalogs[lang].m243,'localized block default');
  for(const other of ['ru','en','kk'])assert.equal(context.api.checkSample(catalogs[other].m243),true,'saved '+other+' solution accepted in '+lang);
  assert.equal(context.api.checkSample('Wrong greeting'),false);
@@ -46,7 +49,7 @@ for(const lang of ['ru','en','kk']){
  I18n.setBusy(true);assert.equal(get('languageSelect').disabled,true);assert.equal(get('languageSelect').title,catalogs[lang].m493);
  I18n.setBusy(false);assert.equal(get('languageSelect').disabled,false);
  const authored=context.api.authored();assert.equal(authored.value,'My text / Менің мәтінім / Мой текст <>&');assert.ok(authored.html.includes('&lt;&gt;&amp;'),'user text is escaped, not translated');
- for(const type of ['move','repeat','ifelse','input']){const html=context.api.blockHTML(B(type));assert.ok(!html.includes('{0}'),'no raw placeholder in blocks');if(lang==='en')assert.ok(!/[А-Яа-яЁё]/u.test(html),'English block labels and ARIA are translated');}
+ for(const type of ['move','repeat','ifelse','input','while','list','append','define','call','return','class','new','attribute']){const html=context.api.blockHTML(B(type));assert.ok(!html.includes('{0}'),'no raw placeholder in blocks');if(lang==='en')assert.ok(!/[А-Яа-яЁё]/u.test(html),'English block labels and ARIA are translated');}
  const out=context.api.sampleExport();assert.equal(out.name,'main.py');assert.ok(!out.code.includes('\\n'),'export contains real line breaks');
  fs.writeFileSync('/tmp/pyblock-i18n-'+lang+'.py',out.code);exported.push(out.code);
 }

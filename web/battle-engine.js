@@ -40,7 +40,7 @@ function createBattleTask(id,variant=0){
 function checkBattleTask(task,result,scene){
  if(task.customLevel)return LevelTools.check(task.customLevel,result,scene);
  if(result.collected!==task.stars.length)return {ok:false,message:tr("m288", [result.collected, task.stars.length])};
- if(task.loop&&!result.used.has('repeat')&&!result.used.has('for'))return {ok:false,message:tr("m287")};
+ if(task.loop&&!result.used.has('repeat')&&!result.used.has('for')&&!result.used.has('while'))return {ok:false,message:tr("m287")};
  if(task.counter&&(result.vars.score!==task.stars.length||!result.printed.includes(String(task.stars.length))))return {ok:false,message:tr("m286")};
  if(task.condition&&!result.conditionPrinted?.includes(String(task.stars.length)))return {ok:false,message:tr("m285")};
  return {ok:true};

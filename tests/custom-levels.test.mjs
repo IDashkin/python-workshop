@@ -27,6 +27,13 @@ try{
   for(const source of ['import os\nos.system("bad")','name = input("Name?")','print("missing quote)','for _ in range(2):\n robot.move("right", 1)','robot.move("right", 9)','for _ in range(100):\n    for i in range(100):\n        print(i)'])await assert.rejects(()=>t.validate(sample({solution:source})));
   await assert.rejects(()=>t.validate(sample({rules:{loop:true}})));
   await assert.rejects(()=>t.validate(sample({solution:'robot.move("right", 3)'})));
+  const readings=await t.validate(sample({stars:[],solution:'items = [4]\nwhile len(items) < 3:\n    items.append(7)\nprint(items[-1])',rules:{loop:true,variables:true}}));
+  assert.deepEqual(readings.expected.variables.items,[4,7,7]);
+  const readingsScene=c.makeScene(readings.start,[]);
+  const recorded=await c.executeBlocks(readings.blocks,{scene:readingsScene});
+  assert.equal(t.check(readings,recorded,readingsScene).ok,true);
+  recorded.vars.items[0]=5;
+  assert.equal(t.check(readings,recorded,readingsScene).ok,false);
   assert.deepEqual((await t.validate(sample({stars:[],solution:'print("# a comment inside a string") # outside comment'}))).expected.printed,['# a comment inside a string']);
  }
  assert.equal((await request('/api/health')).ok,true);
