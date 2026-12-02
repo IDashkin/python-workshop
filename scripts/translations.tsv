@@ -1,0 +1,610 @@
+m001|You did it. Keep going!|Жарайсың! Осылай жалғастыр!
+m002|You’re a Python explorer!|Сен Python зерттеушісісің!
+m003|“{0}” — another step into programming.|«{0}» — бағдарламалау әлеміне жасалған тағы бір қадам.
+m004|You combined variables, loops, conditions and algorithms in one program. Now bring your own ideas to life.|Бір бағдарламада айнымалыларды, циклдерді, шарттар мен алгоритмдерді біріктірдің. Енді өз идеяларыңды жүзеге асырып көр.
+m005|mission already completed|миссия бұрын орындалған
+m006|XP earned|жиналған тәжірибе ұпайы
+m007|Open free mode|Еркін режимге өту
+m008|Next mission|Келесі миссия
+m009|MISSION COMPLETE|МИССИЯ ОРЫНДАЛДЫ
+m010|missions completed|орындалған миссия
+m011|Stay in the workshop|Шеберханада қалу
+m012|Check your program|Бағдарламаңды тексер
+m013|Check the block settings.|Блоктардың параметрлерін тексер.
+m014|Your program runs. Compare the result with the mission goal and try again.|Бағдарламаң жұмыс істейді. Нәтижені миссияның мақсатымен салыстырып, қайталап көр.
+m015|Program finished.|Бағдарлама аяқталды.
+m016|Py: |Пай: 
+m017|Add at least one block|Кемінде бір блок қос
+m018|Start a new battle first.|Алдымен жаңа сайысты баста.
+m019|Input cancelled. Program stopped.|Енгізу тоқтатылды. Бағдарлама тоқтады.
+m020|Stopped|Тоқтатылды
+m021|Py has a question|Пайдың сұрағы бар
+m022|Answer|Жауап беру
+m023|Closing this window will stop the program.|Бұл терезені жапсаң, бағдарлама тоқтайды.
+m024|Done|Дайын
+m025|Running…|Орындалуда…
+m026|Program stopped.|Бағдарлама тоқтатылды.
+m027|Ready to run|Іске қосуға дайын
+m028|Variables will appear after you run the program.|Айнымалылар бағдарлама іске қосылғаннан кейін пайда болады.
+m029|Your program’s output will appear here. Click Run when you’re ready.|Бағдарламаның нәтижесі осында шығады. Дайын болғанда «Іске қосу» түймесін бас.
+m030|You can’t divide by zero.|Нөлге бөлуге болмайды.
+m031|The string is too long.|Жол тым ұзын.
+m032|A string can only be repeated a whole number of times.|Жолды тек бүтін сан рет қайталауға болады.
+m033|A number is needed here. Convert text with int(...) or float(...).|Мұнда сан қажет. Мәтінді int(...) немесе float(...) арқылы санға түрлендір.
+m034|The resulting string is too long.|Нәтижедегі жол тым ұзын.
+m035|The calculation result is too large.|Есептеу нәтижесі тым үлкен.
+m036|Check the expression: put text in quotes and use * for multiplication.|Өрнекті тексер: мәтінді тырнақшаға ал, ал көбейту үшін * таңбасын қолдан.
+m037|Check the expression near |Өрнектің мына тұсын тексер: 
+m038|Variable {0} is not defined yet. Add a Set block before using it.|{0} айнымалысына әлі мән берілмеген. Оны қолданбас бұрын «Мән беру» блогын қос.
+m039|This value could not be converted to a number.|Бұл мәнді санға түрлендіру мүмкін болмады.
+m040|Close the function’s parenthesis.|Функцияның жақшасын жап.
+m041|A closing parenthesis is missing.|Жабылатын жақша жетіспейді.
+m042|The expression is incomplete.|Өрнек аяқталмаған.
+m043|Fill in the empty expression field.|Өрнекке арналған бос өрісті толтыр.
+m044|Unknown character in the expression: |Өрнектегі белгісіз таңба: 
+m045|Close the quotation marks in the string.|Жолдағы тырнақшаны жап.
+m046|Use Latin letters, digits and _ in variable names. Don’t start with a digit or use a reserved word.|Айнымалы атауында латын әріптерін, цифрларды және _ таңбасын қолдан. Атауды цифрдан бастауға немесе қызметтік сөзді пайдалануға болмайды.
+m047|We made it!|Келіп жеттік!
+m048|Let’s go!|Жолға шығайық!
+m049|Let’s explore Python together!|Python әлемін бірге зерттейік!
+m050|"Hello, " + name|"Сәлем, " + name
+m051|Where shall we start?|Неден бастаймыз?
+m052|This example will replace the blocks in free mode. You can change it and explore how it works.|Бұл мысал еркін режимдегі блоктарды ауыстырады. Оны өзгертіп, қалай жұмыс істейтінін зерттей аласың.
+m053|Say hello|Танысу
+m054|A walk with Py|Паймен серуен
+m055|Table of squares|Сандардың квадраттары
+m056|Move a block|Блокты жылжыту
+m057|Choose a block and its destination. It will be added at the end of the selected area.|Блокты және оны орналастыратын жерді таңда. Блок таңдалған аймақтың соңына қосылады.
+m058|Block|Блок
+m059|Add some blocks first|Алдымен блоктар қос
+m060|Could not open the project: |Жобаны ашу мүмкін болмады: 
+m061|Project opened|Жоба ашылды
+m062|This is not a supported Pyton project|Бұл Питон жобасының қолдау көрсетілетін пішімі емес
+m063|The file is too large|Файл тым үлкен
+m064|Python file downloaded|Python файлы жүктеп алынды
+m066|# Created in the Pyton workshop\n|# Питон шеберханасында жасалған\n
+m067|Stop the program first|Алдымен бағдарламаны тоқтат
+m068|Project downloaded|Жоба жүктеп алынды
+m069|Your program|Сенің бағдарламаң
+m070|Save your idea, share your project or continue later.|Идеяңды сақта, жобаңмен бөліс немесе жұмысты кейін жалғастыр.
+m071|Download project .json|Жобаны .json пішімінде жүктеп алу
+m072|All blocks and their settings. Open it here again later.|Барлық блоктар мен олардың параметрлері сақталады. Кейін осы жерден қайта аша аласың.
+m073|Open project .json|.json жобасын ашу
+m074|This will replace the current program. Use Undo to bring it back.|Ағымдағы бағдарлама ауыстырылады. Оны «Болдырмау» түймесімен қайтара аласың.
+m075|Download Python code .py|Python кодын .py пішімінде жүктеп алу
+m076|Robot movement and speech include a text-based learning adapter.|Роботтың қозғалысы мен сөздерін мәтін түрінде көрсететін оқу адаптері бірге беріледі.
+m077|Nest or unnest a block|Блокты ішке салу немесе сыртқа шығару
+m078|Move blocks without dragging, including on your phone.|Блоктарды сүйремей жылжыт, соның ішінде телефонда да.
+m079|Python quick reference|Python жадынамасы
+m080|Core constructs and examples.|Негізгі құрылымдар мен мысалдар.
+m081|Copying is unavailable. Export a .py file from the ··· menu.|Көшіру қолжетімсіз. ··· мәзірі арқылы .py файлын жүктеп ал.
+m082|Code copied|Код көшірілді
+m083|Python explorer|Python зерттеушісі
+m084|Algorithm builder|Алгоритм құрастырушы
+m085|First step|Алғашқы қадам
+m086|Every block is a step forward|Әр блок — алға жасалған қадам
+m087|Your achievements are saved in this browser.|Жетістіктерің осы браузерде сақталады.
+m088|XP is awarded once per mission. You can improve and run your solutions as often as you like.|Тәжірибе ұпайы әр миссия үшін бір рет беріледі. Шешімдеріңді қалағаныңша жетілдіріп, іске қоса аласың.
+m089|Controls at a glance|Басқару тәсілдері
+m090|Use the workshop with a mouse, keyboard or touchscreen.|Шеберхананы тінтуірмен, пернетақтамен немесе сенсорлық экранмен басқара аласың.
+m091|— run the program|— бағдарламаны іске қосу
+m092|On macOS, use ⌘ + Enter.|macOS жүйесінде ⌘ + Enter тіркесімін қолдан.
+m093|and|және
+m094|— select and add a block|— блокты таңдау және қосу
+m095|Enter values in the fields. ↑ ↓ reorder blocks, ⧉ duplicates a block and × deletes it.|Өрістерге мәндерді енгіз. ↑ ↓ блоктардың ретін өзгертеді, ⧉ көшірмесін жасайды, × жояды.
+m096|Nested blocks|Кірістірілген блоктар
+m097|Drag a block into the light area inside a loop or condition. On a touchscreen, add the block, open ··· and choose Nest or unnest a block.|Блокты циклдің немесе шарттың ішіндегі ашық түсті аймаққа сүйре. Сенсорлық экранда блокты қосып, ··· мәзірінен «Блокты ішке салу немесе сыртқа шығару» тармағын таңда.
+m098|Join strings|Жолдарды біріктіру
+m099|name = input("What’s your name?")|name = input("Атың кім?")
+m100|Read text input|Мәтін енгізу
+m101|An alternative branch|Баламалы тармақ
+m102|Make a decision|Шешім қабылдау
+m103|Numbers from 1 to 5|1-ден 5-ке дейінгі сандар
+m104|Repeat 3 times|3 рет қайталау
+m105|Logic|Логика
+m106|Compare|Салыстыру
+m107|Exponentiation|Дәрежеге шығару
+m108|Floor division and remainder|Бүтін бөлік пен қалдық
+m109|Add, multiply, divide|Қосу, көбейту, бөлу
+m110|Change a value|Мәнді өзгерту
+m111|Create a variable|Айнымалы жасау
+m112|print("Hello!")|print("Сәлем!")
+m113|Print text|Мәтінді шығару
+m114|Python in plain language|Python қарапайым тілмен
+m115|Blocks help you understand the idea. Code helps you learn to write programs yourself.|Блоктар идеяны түсінуге көмектеседі. Код бағдарламаны өз бетіңше жазуды үйретеді.
+m116|Put text in quotes; leave variable names unquoted. input returns a string. Variable names use Latin letters, digits and _, but must not start with a digit. Indent a loop or condition body by 4 spaces. The upper bound of a For block is excluded.|Мәтінді тырнақшаға ал, айнымалы атауын тырнақшасыз жаз. input жол қайтарады. Айнымалы атауында латын әріптері, цифрлар және _ қолданылады, бірақ атау цифрдан басталмауы керек. Цикл мен шарттың ішіндегі кодқа 4 бос орын шегініс жаса. «Әрбір» блогындағы соңғы сан аралыққа кірмейді.
+m117|YOUR PROGRAMMING JOURNEY STARTS HERE|БАҒДАРЛАМАЛАУ ОСЫНДАН БАСТАЛАДЫ
+m118|Meet Py!|Паймен таныс!
+m119|Your little companion in the big world of Python. You design the algorithm, and Py carries it out.|Python әлеміндегі кішкентай серігің. Сен алгоритм құрасың, ал Пай оны орындайды.
+m120|Build a program|Бағдарлама құрастыр
+m121|Choose a category and drag a block into the workspace, or simply click it. Reorder blocks by dragging or with ↑ ↓.|Санатты таңдап, блокты жұмыс аймағына сүйре немесе оны жай ғана бас. Блоктардың ретін сүйреу арқылы не ↑ ↓ түймелерімен өзгерт.
+m122|Run it and see|Іске қосып, нәтижесін көр
+m123|Edit values directly in the blocks. Run your program and watch Py, the console and the variables. Use the square button to stop.|Мәндерді блоктардың ішінде өзгерт. Бағдарламаңды іске қосып, Пайды, консольді және айнымалыларды бақыла. Тоқтату үшін шаршы түймені бас.
+m124|Open Python|Python кодын аш
+m125|The Python tab shows your program’s code. Blocks inside loops and conditions are indented, just like in Python.|Python қойындысы бағдарламаңның кодын көрсетеді. Циклдер мен шарттардың ішіндегі блоктар Python тіліндегідей шегініспен жазылады.
+m126|The workshop runs a learning subset of Python: numbers, strings, variables, arithmetic, comparisons, and / or / not, for loops and conditions. The robot module controls Py. Arbitrary Python code and third-party libraries are not supported. Progress is saved in this browser; projects can be exported.|Шеберханада Python тілінің оқуға арналған мүмкіндіктері орындалады: сандар, жолдар, айнымалылар, арифметика, салыстыру, and / or / not, for циклдері және шарттар. robot модулі Пайды басқарады. Кез келген Python кодын немесе сыртқы кітапханаларды орындау қолдау көрсетілмейді. Ілгерілеу осы браузерде сақталады; жобаны экспорттауға болады.
+m127|Let’s try it!|Байқап көрейік!
+m128|YOUR PATH INTO PROGRAMMING|БАҒДАРЛАМАЛАУҒА АПАРАР ЖОЛ
+m129|From your first hello to your own expedition|Алғашқы сәлемнен жеке экспедицияңа дейін
+m130|12 short missions. Follow them in order or choose a topic that interests you.|12 шағын миссия. Ретімен өт немесе өзіңді қызықтыратын тақырыпты таңда.
+m131|Start with a clean slate?|Бәрін басынан бастаймыз ба?
+m132|The current blocks will be removed. You can undo this with ↶ in the workshop.|Ағымдағы блоктар жойылады. Бұл әрекетті шеберханадағы ↶ түймесімен болдырмауға болады.
+m133|Clear program|Бағдарламаны тазалау
+m134|Maximum 100 blocks|Ең көбі — 100 блок
+m135|A block can’t be nested inside itself|Блокты өзінің ішіне салуға болмайды
+m136|Too many blocks|Блоктар тым көп
+m137|Stop the program before editing|Өзгертпес бұрын бағдарламаны тоқтат
+m138|Block added|Блок қосылды
+m139|A program can contain up to 100 blocks|Бағдарламада ең көбі 100 блок болуы мүмкін
+m140|# Add blocks to see the Python code here.|# Блоктар қоссаң, Python коды осында пайда болады.
+m141|# robot is Py’s learning module\n|# robot — Пайдың оқу модулі\n
+m142|blocks|блок
+m143|blocks|блок
+m144|block|блок
+m145|Blocks in the else branch|Әйтпесе тармағындағы блоктар
+m146|else|әйтпесе
+m147|Blocks inside {0}|«{0}» ішіндегі блоктар
+m148|Drag block|Блокты сүйреу
+m149|Move block up|Блокты жоғары жылжыту
+m150|Move up|Жоғары
+m151|Move block down|Блокты төмен жылжыту
+m152|Move down|Төмен
+m153|Duplicate block|Блоктың көшірмесін жасау
+m154|Duplicate|Көшірмелеу
+m155|Delete block|Блокты жою
+m156|Delete|Жою
+m157|Condition|Шарт
+m158|If {0}|Егер {0} болса
+m159|Loop variable|Цикл айнымалысы
+m160|Start of range|range басы
+m161|End of range, exclusive|range соңы, аралыққа кірмейді
+m162|For {0} from {1} to {2}|Әрбір {0} үшін: {1} бастап {2} дейін
+m163|Number of repetitions|Қайталау саны
+m164|Repeat {0} times|{0} рет қайталау
+m165|Question|Сұрақ
+m166|Save answer in variable|Жауап сақталатын айнымалы
+m167|Ask {0} → {1}|Сұрау: {0} → {1}
+m168|Variable name|Айнымалы атауы
+m169|Amount to add|Қосылатын шама
+m170|Change {0} by {1}|{0} мәнін {1} шамасына арттыру
+m171|Variable value|Айнымалы мәні
+m172|Set {0} = {1}|Мән беру: {0} = {1}
+m173|Seconds|Секунд
+m174|Wait {0} sec.|{0} сек. күту
+m175|Expression to print|Шығарылатын өрнек
+m176|Print {0}|{0} шығару
+m177|Robot’s text|Роботтың сөзі
+m178|Say {0}|{0} деп айту
+m179|Return to start|Бастапқы орынға оралу
+m180|down|төмен
+m181|up|жоғары
+m182|left|солға
+m183|right|оңға
+m184|Number of steps|Қадам саны
+m185|Direction|Бағыт
+m186|by {0} steps|{0} қадам
+m187|Add block: {0}|Блок қосу: {0}
+m188|Hint|Көмек
+m189|Examples|Мысалдар
+m190|Experiment with blocks, tell stories and explore Python. Start from scratch or use an example.|Блоктармен тәжірибе жаса, оқиғалар құрастыр және Python тілін зертте. Бәрін басынан баста немесе дайын мысалды пайдалан.
+m191|MISSION {0} · {1}|МИССИЯ {0} · {1}
+m192|FREE MODE · YOUR OWN PROGRAMS|ЕРКІН РЕЖИМ · ӨЗ БАҒДАРЛАМАЛАРЫҢ
+m193|Your idea. Your rules.|Өз идеяң. Өз ережең.
+m194|Start a new battle to edit the program.|Бағдарламаны өзгерту үшін жаңа сайыс баста.
+m195|Could not save: export your project|Сақтау мүмкін болмады: жобаны экспортта
+m196|Saved on this device|Осы құрылғыда сақталды
+m197|Start at (0, 3). Stars are at (1–3, 3) and (3–5, 1). First loop: move right 3 times and add 1 to score each time. Then move up 2 steps (one star) and add 1 to score. Second loop: move right 2 times and add 1 to score each time. If score == 6, print score.|Бастапқы орын — (0, 3). Жұлдыздар (1–3, 3) және (3–5, 1) нүктелерінде. Бірінші циклде 3 рет оңға жүріп, әр жолы score мәніне 1 қос. Содан кейін 2 қадам жоғары жүріп, бір жұлдыз жина да, score мәніне 1 қос. Екінші циклде 2 рет оңға жүріп, әр жолы score мәніне 1 қос. Егер score == 6 болса, score мәнін шығар.
+m198|Collect 6 stars on two paths. Count them in score, use a loop and a condition, then print score.|Екі жолдағы 6 жұлдызды жина. Оларды score айнымалысында сана, цикл мен шартты қолдан, соңында score мәнін шығар.
+m199|FINAL PROJECT|ҚОРЫТЫНДЫ ЖОБА
+m200|Python expedition|Python экспедициясы
+m201|Hello, |Сәлем, 
+m202|The Ask block saves the answer in name. In Print, enter "Hello, " + name. Quotation marks indicate text.|«Сұрау» блогы жауапты name айнымалысына сақтайды. «Шығару» блогына "Сәлем, " + name деп жаз. Тырнақша мәтінді білдіреді.
+m203|Ask for the user’s name and save it in name. Then print a greeting: "Hello, " + name.|Пайдаланушының атын сұрап, оны name айнымалысына сақта. Содан кейін сәлемдесуді шығар: "Сәлем, " + name.
+m204|USER INPUT|ДЕРЕКТЕРДІ ЕНГІЗУ
+m205|Let’s get acquainted|Танысайық
+m206|Need to recharge|Қуаттау керек
+m207|Use If / else with energy > 5. Put Say Need to recharge in the else branch.|energy > 5 шартымен «Егер / әйтпесе» блогын қолдан. «Қуаттау керек деп айту» блогы «әйтпесе» тармағында болуы керек.
+m208|Set energy = 2. If energy is greater than 5, say “Let’s fly!”, otherwise say “Need to recharge”.|energy = 2 деп мән бер. Егер энергия 5-тен үлкен болса, «Ұшайық!» деп айт, әйтпесе «Қуаттау керек» деп айт.
+m209|Plan B|Қосалқы жоспар
+m210|Forward!|Алға!
+m211|After setting the variable, add If energy > 5. Put Say Forward! inside the condition.|Айнымалыға мән бергеннен кейін «Егер energy > 5 болса» блогын қос. Шарттың ішіне «Алға! деп айту» блогын орналастыр.
+m212|Set energy = 8. If energy is greater than 5, have Py say “Forward!”.|energy = 8 деп мән бер. Егер energy мәні 5-тен үлкен болса, Пай «Алға!» деп айтсын.
+m213|CONDITIONS|ШАРТТАР
+m214|Time to make decisions|Шешім қабылдайтын кез
+m215|For i from 1 to 6 goes through 1–5. Put Print i inside it.|«Әрбір i үшін: 1 бастап 6 дейін» блогы 1–5 сандарын қарастырады. Ішіне «i шығару» блогын орналастыр.
+m216|Print 1, 2, 3, 4, 5 in order using a for loop. The upper bound of range is excluded.|for циклі арқылы 1, 2, 3, 4, 5 сандарын ретімен шығар. range функциясының соңғы шегі аралыққа кірмейді.
+m217|FOR AND RANGE|FOR ЖӘНЕ RANGE
+m218|Counting to five|Беске дейін санаймыз
+m219|Set score = 0 before the loop. Inside Repeat 5, put Change score by 2. Print the result after the loop.|Циклдің алдында score = 0 деп мән бер. «5 рет қайталау» блогының ішіне «score мәнін 2 шамасына арттыру» блогын орналастыр. Нәтижені циклден кейін шығар.
+m220|Set score = 0. In a loop, increase score by 2 five times. Print the total after the loop.|score = 0 деп мән бер. Циклде score мәнін 5 рет 2-ге арттыр. Циклден кейін қорытынды мәнді шығар.
+m221|ACCUMULATION|МӘНДІ ЖИНАҚТАУ
+m222|Counting stars|Жұлдыздарды санаймыз
+m223|From Loops, add Repeat 4 times. Drag Move right by 1 step inside the loop.|«Циклдер» санатынан «4 рет қайталау» блогын қос. Циклдің ішіне «Қозғалу: оңға 1 қадам» блогын сүйре.
+m224|Collect a trail of 4 stars. Use a loop to repeat moving right.|Бір жолдағы 4 жұлдызды жина. Оңға қозғалуды қайталау үшін циклді қолдан.
+m225|LOOPS|ЦИКЛДЕР
+m226|Fewer blocks, more action|Блок аз — әрекет көп
+m227|In a Print block, you can enter an arithmetic expression without quotes: 7 * 6.|«Шығару» блогына арифметикалық өрнекті тырнақшасыз жазуға болады: 7 * 6.
+m228|Py has 7 crystals worth 6 coins each. Calculate their total value with 7 * 6 and print the result.|Пайда 7 кристалл бар, әрқайсысы 6 тиын тұрады. Жалпы құнын 7 * 6 өрнегімен есептеп, нәтижесін шығар.
+m229|EXPRESSIONS|ӨРНЕКТЕР
+m230|Space arithmetic|Ғарыш арифметикасы
+m231|In Data, add Set score = 10. In Messages, choose Print and enter score without quotes.|«Деректер» санатынан «Мән беру: score = 10» блогын қос. «Хабарлар» санатынан «Шығару» блогын таңдап, score атауын тырнақшасыз жаз.
+m232|Create a variable called score with the value 10 and print its value to the console.|Мәні 10 болатын score айнымалысын жасап, оның мәнін консольге шығар.
+m233|VARIABLES|АЙНЫМАЛЫЛАР
+m234|Remember what matters|Маңыздысын есте сақта
+m235|First move 3 steps right, then 2 steps up. Each block is a separate action.|Алдымен 3 қадам оңға, содан кейін 2 қадам жоғары жүр. Әр блок — жеке әрекет.
+m236|Collect both stars: one to the right and one above. Plan the order of your moves.|Екі жұлдызды да жина: біреуі оң жақта, екіншісі жоғарыда. Қозғалыстардың ретін ойластыр.
+m237|ALGORITHMS|АЛГОРИТМДЕР
+m238|A route through space|Ғарыштағы бағыт
+m239|Motion contains a Move block. Choose right and set the number of steps to 3.|«Қозғалыс» санатында «Қозғалу» блогы бар. Бағытын «оңға» деп таңдап, қадам санын 3 етіп орнат.
+m240|A star has appeared to Py’s right. Help Py move 3 cells right to collect it.|Пайдың оң жағында жұлдыз пайда болды. Оны жинау үшін Пайға 3 торкөз оңға жүруге көмектес.
+m241|SEQUENCING|ӘРЕКЕТТЕР РЕТІ
+m242|Reach the star!|Жұлдызға жет!
+m243|Hello, world!|Сәлем, әлем!
+m244|Open Messages, add a Say block and enter Hello, world! Then run your program.|«Хабарлар» санатын ашып, «Айту» блогын қос та, Сәлем, әлем! деп жаз. Содан кейін бағдарламаны іске қос.
+m245|Meet Py. Have the robot say “Hello, world!” — this is your first program.|Паймен таныс. Робот «Сәлем, әлем!» деп айтсын — бұл сенің алғашқы бағдарламаң.
+m246|FIRST STEPS|АЛҒАШҚЫ ҚАДАМДАР
+m247|Hello, new world!|Сәлем, жаңа әлем!
+m248|/ else|/ әйтпесе
+m249|If / else|Егер / әйтпесе
+m250|If|Егер
+m251|from|бастап
+m252|to|дейін
+m253|For|Әрбір
+m254|times|рет
+m255|Repeat|Қайталау
+m256|What’s your name?|Атың кім?
+m257|Ask|Сұрау
+m258|by|шамасына
+m259|Change|Өзгерту
+m260|Set|Мән беру
+m261|sec.|сек.
+m262|Wait|Күту
+m263|"Hello, world!"|"Сәлем, әлем!"
+m264|Print|Шығару
+m265|Say|Айту
+m266|steps|қадам
+m267|Move|Қозғалу
+m268|Conditions|Шарттар
+m269|Loops|Циклдер
+m270|Data|Деректер
+m271|Messages|Хабарлар
+m272|Motion|Қозғалыс
+m273|Use a range of no more than 100 numbers.|100 саннан аспайтын аралықты қолдан.
+m274|End of range|Аралықтың соңы
+m275|Start of range|Аралықтың басы
+m276|Number of repetitions|Қайталау саны
+m277|Set variable {0} first.|Алдымен {0} айнымалысына мән бер.
+m278|Wait time must be between 0 and 10 seconds.|Күту уақыты 0 мен 10 секунд аралығында болуы керек.
+m279|Py reached the edge of the field. Change direction or reduce the number of steps.|Пай алаңның шетіне жетті. Бағытты өзгерт немесе қадам санын азайт.
+m280|Choose a direction.|Бағытты таңда.
+m281|Too many actions. Reduce the number of repetitions.|Әрекеттер тым көп. Қайталау санын азайт.
+m282|Too many levels of nested blocks.|Блоктардың кірістіру деңгейі тым көп.
+m283|{0}: enter a whole number from {1} to {2}.|{0}: {1} мен {2} аралығындағы бүтін санды енгіз.
+m284|Could not identify a repeating route.|Қайталанатын бағытты анықтау мүмкін болмады.
+m285|Print score inside an executed If condition.|score мәні орындалған «Егер» шартының ішінде шығарылуы керек.
+m286|Set score to the number of stars and print its value to the console.|score мәнін жұлдыздар санына теңестіріп, консольге шығар.
+m287|Stars collected! But the task also requires an executed loop.|Жұлдыздар жиналды! Бірақ тапсырмада циклді орындау да талап етіледі.
+m288|Collected {0} of {1} stars. Check your route.|{1} жұлдыздың {0} жиналды. Бағытыңды тексер.
+m289|Collect all 6 stars. Use a loop. Store the count in score and print score inside a condition that executes.|Барлық 6 жұлдызды жина. Циклді қолдан. Жұлдыздар санын score айнымалысында сақтап, score мәнін орындалатын шарттың ішінде шығар.
+m290|Loops and conditions|Циклдер мен шарттар
+m291|Code to victory|Жеңіске жеткізер код
+m292|Collect all 6 stars, store their number in score and print score to the console.|Барлық 6 жұлдызды жина, олардың санын score айнымалысында сақта да, score мәнін консольге шығар.
+m293|Variables|Айнымалылар
+m294|Onboard counter|Борттағы санауыш
+m295|Collect all 6 stars on the staircase. Use a loop for the repeated actions.|Баспалдақтағы барлық 6 жұлдызды жина. Қайталанатын әрекеттер үшін циклді қолдан.
+m296|A repeating algorithm|Қайталанатын алгоритм
+m297|Stairway to the stars|Жұлдызды баспалдақ
+m298|Collect all 5 stars. Your program must execute a Repeat or For loop.|Барлық 5 жұлдызды жина. Бағдарламада «Қайталау» немесе «Әрбір» циклі орындалуы керек.
+m299|In the loop|Цикл ырғағымен
+m300|Collect all 5 stars along a route with a turn.|Бұрылысы бар жолдағы барлық 5 жұлдызды жина.
+m301|Routes|Бағыттар
+m302|Around the corner|Бұрылыстан кейін
+m303|Collect all 4 stars. The first program to finish correctly wins.|Барлық 4 жұлдызды жина. Бірінші болып дұрыс аяқталған бағдарлама жеңеді.
+m304|Sequencing|Әрекеттер реті
+m305|Star sprint|Жұлдызды спринт
+m306|Every second counts|Әр секунд маңызды
+m307|Expert|Сарапшы
+m308|Keeps a steady pace|Қарқыны ширақ
+m309|Skilled|Тәжірибелі
+m310|A thoughtful opponent|Асықпай ойланатын қарсылас
+m311|Beginner|Бастаушы
+m312|Your first battle will start your history.|Тарих алғашқы сайыстан басталады.
+m313|Defeat|Жеңіліс
+m314|Victory|Жеңіс
+m315|Your battles|Сенің сайыстарың
+m316|{0}. Your 10 most recent completed rounds.|{0}. Соңғы 10 аяқталған раунд.
+m317|How ORBIT solved it|ОРБИТ қалай шешті?
+m318|{0} · study the algorithm before your next round.|{0} · келесі раундқа дейін алгоритмді зерттеп ал.
+m319|The robot module controls the character on the game field.|robot модулі ойын алаңындағы кейіпкерді басқарады.
+m320|Your algorithm versus ORBIT|Сенің алгоритмің ОРБИТке қарсы
+m321|Build and run a correct program faster than your opponent.|Дұрыс бағдарлама құрастырып, қарсыласыңнан бұрын орында.
+m322|Choose a task and difficulty|Тапсырма мен қиындықты таңда
+m323|Choose a built-in task or a custom game. After the countdown, both players start with empty programs on matching fields. Built-in fields may be mirrored in a new round.|Кіріктірілген тапсырманы немесе авторлық деңгейді таңда. Кері санақтан кейін екі ойыншы да бірдей алаңда бос бағдарламамен бастайды. Жаңа раундта кіріктірілген алаң айнадағыдай өзгеруі мүмкін.
+m324|Build your blocks and run|Блоктарды құрастырып, іске қос
+m325|Build your program on your side. You can correct mistakes, but the timer and opponent keep going. Stopping your program does not stop the battle.|Бағдарламаны өз жағыңда құрастыр. Қателерді түзетуге болады, бірақ таймер мен қарсылас тоқтамайды. Өз бағдарламаңды тоқтату сайысты тоқтатпайды.
+m326|Watch your opponent|Қарсыласыңды бақыла
+m327|ORBIT starts building quickly, pauses to consider the next blocks, and reviews its program before running. Pause lengths vary by difficulty. In custom games, it builds the creator’s reference solution. Both players use the same validation rules.|ОРБИТ құрастыруды тез бастайды, келесі блоктарды ойластырып кідіреді және іске қосар алдында бағдарламаны тексереді. Кідіріс ұзақтығы қиындық деңгейіне байланысты. Авторлық ойында ОРБИТ автордың үлгі шешімін құрастырады. Екі ойыншыға да бірдей тексеру ережелері қолданылады.
+m328|The first program to finish and meet every requirement wins. Collecting stars alone is not enough if a task requires a loop, score or a condition. When the tab is hidden, the clock and both executors pause. Cancelling, leaving or reloading does not count as a defeat. Results are saved in this browser.|Бағдарламасы бірінші аяқталып, барлық талапты орындаған ойыншы жеңеді. Тапсырма циклді, score айнымалысын немесе шартты талап етсе, тек жұлдыз жинау жеткіліксіз. Қойынды жасырылғанда, таймер мен екі орындаушы да кідіреді. Бас тарту, режимнен шығу және бетті қайта жүктеу жеңіліс болып есептелмейді. Нәтижелер осы браузерде сақталады.
+m329|Round cancelled · no result recorded|Раунд тоқтатылды · нәтиже есептелмеді
+m330|This round goes to ORBIT|Бұл раундта ОРБИТ жеңді
+m331|Human — 1, ORBIT — 0|Адам — 1, ОРБИТ — 0
+m332|Use the route you saw to improve your algorithm.|Көрген бағытыңды пайдаланып, алгоритміңді жетілдір.
+m333|Your program met every requirement first.|Бағдарламаң барлық талапты бірінші болып орындады.
+m334|Play again|Тағы ойнау
+m335|Time for a rematch|Қайта сайысатын кез
+m336|You win!|Сен жеңдің!
+m337|Look at ORBIT’s solution or start a fresh round.|ОРБИТтің шешімін қара немесе жаңа раунд баста.
+m338|The first correct algorithm in this round.|Осы раундтағы бірінші дұрыс алгоритм.
+m339|The opponent stopped after you finished.|Сен мәреге жеткен соң қарсылас тоқтады.
+m340|Task complete|Тапсырма орындалды
+m341|You beat ORBIT|ОРБИТтен озып кеттің
+m342|All requirements met · |Барлық талап орындалды · 
+m343|Round finished|Раунд аяқталды
+m344|Your opponent was faster this time|Бұл жолы қарсылас жылдамырақ болды
+m345|ORBIT finished first. Try again?|ОРБИТ мәреге бірінші жетті. Қайталап көреміз бе?
+m346|Victory! Your algorithm was faster.|Жеңіс! Сенің алгоритмің жылдамырақ болды.
+m347|The result could not be saved in this browser|Нәтижені осы браузерде сақтау мүмкін болмады
+m348|Correct the error and try again|Қатені түзетіп, қайталап көр
+m349|Check the requirements · the clock is running|Талаптарды тексер · уақыт өтіп жатыр
+m350| You can correct it and run again.| Түзетіп, қайта іске қосуға болады.
+m351|Battle: |Сайыс: 
+m352|Opponent error|Қарсыластың қатесі
+m353|error|қате
+m354|Solution rejected: |Шешім қабылданбады: 
+m355|The solution did not pass validation. Your round continues.|Шешім тексеруден өтпеді. Раундың жалғасады.
+m356|Correcting the solution|Шешімін түзетіп жатыр
+m357|All task requirements met.|Тапсырманың барлық талабы орындалды.
+m358|ORBIT: |ОРБИТ: 
+m359|Output: |Нәтиже: 
+m360|Position ({0}, {1}) · stars {2}/{3}|Орны ({0}, {1}) · жұлдыздар {2}/{3}
+m361|Running. All blocks are assembled.|Іске қосылды. Барлық блок құрастырылды.
+m362|Running the program|Бағдарламаны орындап жатыр
+m363|Watch the movement on your opponent’s field.|Қарсылас алаңындағы қозғалысты бақыла.
+m364|Starting the algorithm|Алгоритмді іске қосып жатыр
+m365|Building block {0} of {1}|{1} блоктың {0}-блогын құрастырып жатыр
+m366|{0} / {1} blocks|{0} / {1} блок
+m367|⚑ When the program starts|⚑ Бағдарлама іске қосылғанда
+m368|Route found. Building the program.|Бағыт табылды. Бағдарлама құрастырылып жатыр.
+m369|Adding blocks to its own workspace.|Өзінің жұмыс аймағына блоктар қосып жатыр.
+m370|Building the program|Бағдарлама құрастырып жатыр
+m371|Analysing the task|Тапсырманы талдап жатыр
+m372|Finding stars and planning the sequence.|Жұлдыздарды тауып, әрекеттер ретін ойластырып жатыр.
+m373|Planning the route|Бағытты зерттеп жатыр
+m374|Task received: |Тапсырма алынды: 
+m375|Your turn · build your blocks|Сенің кезегің · блоктарды құрастыр
+m376|Race on — build and run your program|Сайыс жүріп жатыр — бағдарламаны құрастырып, іске қос
+m377|Neither player is building yet.|Әзірге ешкім бағдарлама құрастырып жатқан жоқ.
+m378|Starting in |Басталуға қалған уақыт: 
+m379|One task. A fair start.|Бір тапсырма. Әділ бастама.
+m380|Both players get an empty field and the same amount of time.|Екі ойыншыда да бос алаң және бірдей уақыт бар.
+m381|Get ready. Starting in |Дайындал. Басталуға қалған уақыт: 
+m382|Ready for a challenge?|Сайысқа дайынсың ба?
+m383|Click Start battle. Build your program after the shared countdown.|«Сайысты бастау» түймесін бас. Ортақ кері санақтан кейін бағдарламаны блоктардан құрастыр.
+m384|The race starts at the same time for both players.|Сайыс екі ойыншы үшін бір уақытта басталады.
+m385|Waiting for a challenge|Сайысты күтіп тұр
+m386|Thinking it through|Ойланып жатыр
+m387|Build your program|Бағдарламаңды құрастыр
+m388|Your opponent’s actions will appear here.|Қарсыластың барлық әрекеті осында көрсетіледі.
+m389|0 blocks|0 блок
+m390|A solution takes shape here|Шешім осында құрастырылады
+m391|Watch your opponent build blocks, then follow its route.|Қарсыластың блоктарды қалай құрастырып, содан кейін бағытпен қалай жүретінін көресің.
+m392|Ready to race|Сайысқа дайын
+m393| · local opponent| · құрылғыдағы қарсылас
+m394|⚔ Start battle|⚔ Сайысты бастау
+m395|Get ready…|Дайындал…
+m396|↺ Rematch|↺ Қайта сайысу
+m397|wins|жеңіс
+m398|wins|жеңіс
+m399|win|жеңіс
+m400|defeats|жеңіліс
+m401|defeats|жеңіліс
+m402|defeat|жеңіліс
+m403|Your arena|Сенің алаңың
+m404|Opponent’s arena|Қарсыластың алаңы
+m405|PYTHON ARENA|PYTHON АЛАҢЫ
+m406|Human. Code. Rival.|Адам. Код. Қарсылас.
+m407|One task. Two algorithms. Who will finish first?|Бір тапсырма. Екі алгоритм. Кім бірінші орындайды?
+m408|How to play|Ойын ережесі
+m409|Task|Тапсырма
+m410|Opponent difficulty|Қарсыластың қиындығы
+m411|Your record|Сенің нәтижең
+m412|0 wins · 0 defeats|0 жеңіс · 0 жеңіліс
+m413|The same field for both players|Екі ойыншыға да бірдей алаң
+m414|Race time|Сайыс уақыты
+m415|Cancel round|Раундты тоқтату
+m416|Ⅱ Battle paused while this tab is hidden. Both players will resume together.|Ⅱ Қойынды жасырылғанда сайыс кідіреді. Екі ойыншы да бір уақытта жалғастырады.
+m417|U|С
+m418|Your arena|Сенің алаңың
+m419|Py · your algorithm|Пай · сенің алгоритмің
+m420|PLAYER|ОЙЫНШЫ
+m421|ORBIT|ОРБИТ
+m422|AI|ЖИ
+m423|Skilled · local opponent|Тәжірибелі · құрылғыдағы қарсылас
+m424|SIMULATOR|СИМУЛЯТОР
+m425|Opponent’s field|Қарсыластың алаңы
+m426|Waiting to start|Басталуын күтіп тұр
+m427|ORBIT STATION|ОРБИТ СТАНЦИЯСЫ
+m428|ORBIT · algorithm in action|ОРБИТ · алгоритм орындалуда
+m429|ORBIT’s program|ОРБИТтің бағдарламасы
+m431|View Python|Python кодын көру
+m432|Opponent activity|Қарсыластың әрекеттері
+m433|LIVE|ТІКЕЛЕЙ
+m434|✧ A mistake is a chance to improve your algorithm. You can run again, but the clock keeps ticking.|✧ Қате — алгоритмді жетілдіруге мүмкіндік. Қайта іске қосуға болады, бірақ уақыт тоқтамайды.
+m435|Battle history|Сайыстар тарихы
+m436|Pyton is an interactive programming workshop. Build Python programs from blocks, control a robot and complete missions.|Питон — бағдарламалауды үйрететін интерактивті шеберхана. Python бағдарламаларын блоктардан құрастыр, роботты басқар және миссияларды орында.
+m437|Pyton — home|Питон — басты бет
+m438|Learning mode|Оқу режимі
+m439|How to use the workshop|Қолдану нұсқаулығы
+m440|My achievements|Менің жетістіктерім
+m441|Programming workshop|Бағдарламалау шеберханасы
+m442|Block categories|Блок санаттары
+m443|Undo|Әрекетті болдырмау
+m444|Save and load|Сақтау және ашу
+m445|Your program|Сенің бағдарламаң
+m446|Stop program|Бағдарламаны тоқтату
+m447|Stop|Тоқтату
+m448|Return the robot to the start|Роботты бастапқы орынға қайтару
+m449|Execution speed|Орындау жылдамдығы
+m450|Clear console|Консольді тазалау
+m451|Close|Жабу
+m452|Pyton · Python Workshop|Питон · Python шеберханасы
+m453|pyton|питон
+m454|Python workshop|Python шеберханасы
+m455|Missions|Миссиялар
+m456|Free mode|Еркін режим
+m457|⚔ Battle vs AI|⚔ ЖИ-мен сайыс
+m458|NEW|ЖАҢА
+m459|LEARN. BUILD. CREATE.|ҮЙРЕН. ҚҰРАСТЫР. ЖАСА.
+m460|Big ideas start with small blocks|Үлкен идеялар шағын блоктардан басталады
+m461|Build your first program. Python is closer than you think.|Алғашқы бағдарламаңды құрастыр. Python үйрену сен ойлағаннан да жақын.
+m462|Learning map|Оқу картасы
+m463|MISSION 01 · FIRST STEPS|МИССИЯ 01 · АЛҒАШҚЫ ҚАДАМДАР
+m464|Blocks|Блоктар
+m465|drag into the workspace|жұмыс аймағына сүйре
+m466|Drag or click a block to add it.|Блокты қосу үшін сүйре немесе бас.
+m467|▧ Blocks|▧ Блоктар
+m468|When the program starts|Бағдарлама іске қосылғанда
+m469|Your program starts here|Бағдарламаң осы жерден басталады
+m470|Add blocks and connect your ideas|Блоктар қосып, идеяларыңды біріктір
+m471|a space for your ideas|идеяларыңа арналған кеңістік
+m472|Copy|Көшіру
+m473|The code updates with your blocks. Colourful blocks become real Python constructs.|Код блоктармен бірге жаңарады. Түрлі түсті блоктар Python тілінің нақты құрылымдарына айналады.
+m474|Result|Нәтиже
+m475|PLANET PYTHON|PYTHON ҒАЛАМШАРЫ
+m476|Py · your companion|Пай · сенің серігің
+m477|Run|Іске қосу
+m478|Speed|Жылдамдық
+m479|faster|жылдамырақ
+m480|Console|Консоль
+m481|Mistakes are part of the adventure. Try again!|Қателесу — үйренудің бір бөлігі. Қайталап көр!
+m482|Keyboard and controls|Пернелер мен басқару
+m483|from your first block to your first program|алғашқы блоктан алғашқы бағдарламаға дейін
+m484|Made for curious minds.|Ізденімпаз жандарға арналған.
+m485|Destination|Орналастыратын жер
+m486|Main program|Негізгі бағдарлама
+m487|Inside: {0}|Ішіне: {0}
+m488|Else branch: {0}|Әйтпесе тармағы: {0}
+m489|Move|Жылжыту
+m490|A block can’t be nested inside itself|Блокты өзінің ішіне салуға болмайды
+m491|Drag a block inside|Блокты ішке сүйре
+m492|Interface language|Интерфейс тілі
+m493|Stop the program or finish the battle before changing language.|Тілді ауыстыру үшін бағдарламаны тоқтат немесе сайысты аяқта.
+m494|This file does not contain valid JSON.|Файлдағы JSON құрылымы дұрыс емес.
+
+c001|Custom games|Авторлық ойындар
+c002|Add a level|Деңгей қосу
+c003|Enter a level name between 1 and {0} characters.|Деңгей атауы 1 мен {0} таңба аралығында болуы керек.
+c004|Enter a task description between 1 and {0} characters.|Тапсырма сипаттамасы 1 мен {0} таңба аралығында болуы керек.
+c005|Enter a creator nickname between 1 and {0} characters.|Автордың лақап аты 1 мен {0} таңба аралығында болуы керек.
+c006|Add a reference solution.|Шешім кодын қос.
+c007|The solution must contain between 1 and {0} characters.|Шешім коды 1 мен {0} таңба аралығында болуы керек.
+c008|Your ideas. New adventures.|Сенің идеяларың — жаңа оқиғалар
+c009|Play community levels or create your own. No account needed—just a nickname.|Қауымдастық деңгейлерін ойна немесе өзіңдікін жаса. Тіркелудің қажеті жоқ — лақап ат жеткілікті.
+c010|Search by name, task or creator|Атауы, тапсырмасы немесе авторы бойынша іздеу
+c011|Sort by|Сұрыптау
+c012|Date added: newest first|Қосылған күні: жаңасы алдымен
+c013|Most played|Ең көп ойналған
+c014|Name|Атауы бойынша
+c015|Loading levels…|Деңгейлер жүктелуде…
+c016|A new game starts here|Жаңа ойын осы жерден басталады
+c017|No levels found|Деңгейлер табылмады
+c018|Be the first creator: design a task and publish it for everyone.|Алғашқы автор бол: тапсырма ойлап тауып, барлығына жарияла.
+c019|Try again|Қайталап көр
+c020|Play|Ойнау
+c021|Created by {0}|Авторы: {0}
+c022|Played: {0}|Ойналғаны: {0}
+c023|Play counts are shared. Each new level session counts once; code retries within it do not add plays.|Ойнау саны барлығына ортақ. Деңгейді жаңадан бастау бір рет есептеледі; сол ойындағы кодты қайталап іске қосу есептегішті арттырмайды.
+c024|Next|Келесі
+c025|Previous|Алдыңғы
+c026|Levels: {0}|Деңгейлер саны: {0}
+c027|Page {0} of {1}|{1} беттің {0}-беті
+c028|Create your own level|Өз деңгейіңді жаса
+c029|Set a goal, design the field and write a reference solution. Once validated, your level will appear in the shared collection.|Мақсатты анықта, алаңды бапта және үлгі шешімді жаз. Тексеруден кейін деңгейің ортақ жинақта пайда болады.
+c030|Level name|Деңгей атауы
+c031|Task description|Тапсырма сипаттамасы
+c032|Your nickname|Лақап атың
+c033|Task language|Тапсырма тілі
+c034|Python reference solution|Python тіліндегі шешім коды
+c035|Supports robot.move, robot.say, robot.home, print, variables, for / range, if / else and time.sleep. Use 4 spaces for indentation. Reference solutions do not support input, functions or external modules.|robot.move, robot.say, robot.home, print, айнымалылар, for / range, if / else және time.sleep қолданылады. Шегініс — 4 бос орын. Үлгі шешімдерде input, функциялар және сыртқы модульдер қолданылмайды.
+c036|Game field|Ойын алаңы
+c037|Robot start|Роботтың бастапқы орны
+c038|Star|Жұлдыз
+c039|Erase|Өшіру
+c040|Check indentation on line {0}. Use 4 spaces, without tabs.|{0}-жолдың шегінісін тексер. Табуляциясыз 4 бос орын қолдан.
+c041|Check the quotes, parentheses and call arguments.|Тырнақшаларды, жақшаларды және шақыру аргументтерін тексер.
+c042|Use a quoted string here, such as "right" or "Hello!".|Мұнда "right" немесе "Сәлем!" сияқты тырнақшадағы жол қажет.
+c043|range takes one or two arguments.|range бір немесе екі аргумент қабылдайды.
+c044|A loop or condition body must not be empty.|Циклдің немесе шарттың денесі бос болмауы керек.
+c045|robot.move takes a quoted direction and a number of steps.|robot.move тырнақшадағы бағыт пен қадам санын қабылдайды.
+c046|Use one expression inside print.|print ішінде бір өрнек болуы керек.
+c047|This statement is not supported. Check the reference below the solution field.|Бұл пәрмен әзірге қолдау көрсетілмейді. Шешім өрісінің астындағы анықтаманы қара.
+c048|Line {0}: {1}|{0}-жол: {1}
+c049|The solution exceeds 100 blocks or 8 nesting levels.|Шешім 100 блоктан немесе 8 кірістіру деңгейінен асып кетті.
+c050|Could not read the level settings.|Деңгей параметрлерін оқу мүмкін болмады.
+c051|Check the field: cells must be inside the 8 × 5 grid; stars cannot repeat or overlap the start.|Алаңды тексер: ұяшықтар 8 × 5 торының ішінде болуы керек; жұлдыздар қайталанбауы және бастапқы орынмен сәйкес келмеуі керек.
+c052|The solution produces too much output. Use at most 100 messages and 12,000 characters.|Шешім тым көп нәтиже шығарады. 100 хабарламадан және 12 000 таңбадан асырма.
+c053|The reference solution must collect every star on the field.|Үлгі шешім алаңдағы барлық жұлдызды жинауы керек.
+c054|The reference solution must execute a loop.|Үлгі шешімде цикл орындалуы керек.
+c055|The reference solution must evaluate a condition.|Үлгі шешімде шарт тексерілуі керек.
+c056|The solution must move the robot, collect stars, produce output or set variables that are checked.|Шешім роботты қозғауы, жұлдыз жинауы, мәтін шығаруы немесе тексерілетін айнымалыларға мән беруі керек.
+c057|Collected {0} of {1} stars.|Жиналған жұлдыздар: {0}/{1}.
+c058|The robot must finish at ({0}, {1}).|Робот бағытты ({0}, {1}) ұяшығында аяқтауы керек.
+c059|The console output or robot speech does not match the goal. Check the text and message order.|Консоль нәтижесі немесе роботтың сөзі мақсатқа сәйкес емес. Мәтін мен хабарламалар ретін тексер.
+c060|The checked variable values do not match the goal.|Тексерілетін айнымалылардың мәндері мақсатқа сәйкес емес.
+c061|This task requires an If condition.|Тапсырмада «Егер» шартын қолдану талап етіледі.
+c062|Invalid request. Reload the page and try again.|Сұрау дұрыс емес. Бетті жаңартып, қайталап көр.
+c063|Could not identify this request. Reload the page and try again.|Бұл сұрауды анықтау мүмкін болмады. Бетті жаңартып, қайталап көр.
+c064|Level not found.|Деңгей табылмады.
+c065|The shared collection is temporarily unavailable. Try again later.|Ортақ жинақ уақытша қолжетімсіз. Кейінірек қайталап көр.
+c066|Could not connect. Check your connection and try again.|Қосылу мүмкін болмады. Байланысты тексеріп, қайталап көр.
+c067|Shared levels need a server. Open the app through its web server; lessons and free mode also work locally.|Ортақ деңгейлер үшін сервер қажет. Қосымшаны веб-сервер арқылы аш; миссиялар мен еркін режим жергілікті де жұмыс істейді.
+c068|A star cannot be placed on the starting cell.|Бастапқы ұяшыққа жұлдыз қоюға болмайды.
+c069|Clear stars|Жұлдыздарды тазалау
+c070|Load an example|Мысалмен толтыру
+c071|Validation rules|Тексеру ережелері
+c072|Check final variable values|Айнымалылардың соңғы мәндерін тексеру
+c073|Require a loop|Циклді талап ету
+c074|Require a condition|Шартты талап ету
+c075|Validate solution|Шешімді тексеру
+c076|Publish level|Деңгейді жариялау
+c077|Publishing…|Жариялануда…
+c078|Solution validated. The player’s goal is shown below.|Шешім тексерілді. Ойыншының мақсаты төменде көрсетілген.
+c079|Level published!|Деңгей жарияланды!
+c080|Cancel|Бас тарту
+c081|Back to collection|Жинаққа оралу
+c082|Opening level…|Деңгей ашылуда…
+c083|Start again|Қайта бастау
+c084|Level goal|Деңгей мақсаты
+c085|Collect stars: {0}|Жиналатын жұлдыздар: {0}
+c086|Finish: ({0}, {1})|Мәре: ({0}, {1})
+c087|Console output|Консоль нәтижесі
+c088|Robot speech|Роботтың сөзі
+c089|Variable values|Айнымалылар мәндері
+c090|None|Жоқ
+c091|Show reference|Шешімді көрсету
+c092|Creator’s solution|Автордың шешімі
+c093|Custom level complete!|Авторлық деңгей орындалды!
+c094|Your program met every requirement.|Бағдарламаң деңгейдің барлық талабын орындады.
+c095|You can edit the program and run it again.|Бағдарламаны түзетіп, қайта іске қосуға болады.
+c096|Create another|Тағы жасау
+c097|{0} · {1}|{0} · {1}
+c098|Cell ({0}, {1}): {2}|Ұяшық ({0}, {1}): {2}
+c099|Collect the 4 stars to the right and finish at the last star.|Оң жақтағы 4 жұлдызды жинап, бағытты соңғы жұлдызда аяқта.
+c100|Star delivery|Жұлдызды жеткізу
+c101|Empty|Бос
+c102|Creator code is not translated. You can study it or use it as an example.|Автор коды аударылмайды. Оны зерттеуге немесе мысал ретінде пайдалануға болады.
+c103|Clear the search or create a new level.|Іздеуді тазала немесе жаңа деңгей жаса.
+c104|PYTHON COMMUNITY|PYTHON ҚАУЫМДАСТЫҒЫ
+c105|Draft saved on this device|Нобай осы құрылғыда сақталды
+c106|Validating…|Тексерілуде…
+c107|Added: {0}|Қосылған күні: {0}
+c108|Stars, final position, output and selected rules are checked against the reference solution.|Жұлдыздар, соңғы орын, нәтиже және таңдалған ережелер үлгі шешіммен салыстырылады.
+b001|Choose a custom game|Авторлық деңгейді таңдау
+b002|Search by level name|Деңгей атауы бойынша іздеу
+b003|Thinking about the next block|Келесі блокты ойластырып жатыр
+b004|Reviewing the program|Бағдарламаны тексеріп жатыр
+b005|Looking at the goal and starting field.|Мақсат пен бастапқы алаңды қарап жатыр.
+b006|Choosing the next action.|Келесі әрекетті таңдап жатыр.
+b007|Checking the blocks against the goal before running.|Іске қосар алдында блоктарды мақсатпен салыстырып жатыр.
+b008|Could not update this level’s play count.|Деңгейдің ойын санын жаңарту мүмкін болмады.
+b009|Started building the program.|Бағдарламаны құрастыра бастады.
